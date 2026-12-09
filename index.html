@@ -126,7 +126,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .acts{display:flex!important;gap:2px}
 .fav,.more{width:46px;height:46px;color:var(--mute);transition:transform .2s,color .2s}
 .acts [hidden]{display:none!important}
-#bAdd{color:var(--ac)}#bAdd:active{transform:scale(.88)}
+#bAdd{color:var(--mute)}#bAdd:active{transform:scale(.88);color:var(--ink)}
 @media(max-width:639px){body.bg #stage{padding-top:44px}}
 #bCp,#bBuy{display:grid;place-items:center;width:42px;color:var(--ink)}#bBuy{color:var(--ac)}
 @media(max-width:400px){.acts .fav,.acts .more{width:40px}}
@@ -151,7 +151,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
     <div class="meta">
       <div class="mini" id="mini"></div>
       <div class="tt"><h1 id="tT">—</h1><p id="tA">&nbsp;</p></div>
-      <div class="acts"><button class="more" id="bAdd" aria-label="Ajouter des morceaux depuis tes fichiers" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9z"/><path d="M14 4v5h5M12 11v6M9 14h6"/></svg></button><button class="more" id="bCp" aria-label="Copier le lien YouTube" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button><a class="more" id="bBuy" aria-label="Acheter" target="_blank" rel="noopener" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+      <div class="acts"><button class="more" id="bAdd" aria-label="Ajouter des morceaux depuis tes fichiers" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9z"/><path d="M14 4v5h5M12 11v6M9 14h6"/></svg></button><button class="more" id="bCp" aria-label="Copier le lien YouTube" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button><a class="more" id="bBuy" aria-label="Acheter" target="_blank" rel="noopener" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
         <button class="fav" id="bFav" aria-label="Ajouter aux favoris" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.3-8.9-8.6C1.7 8.2 3.6 5 7 5c2 0 3.4 1 5 2.8C13.6 6 15 5 17 5c3.4 0 5.3 3.2 3.9 6.4C19 15.7 12 20 12 20z"/></svg></button>
         <button class="more" id="bMore" aria-label="Options du morceau"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
       </div>
