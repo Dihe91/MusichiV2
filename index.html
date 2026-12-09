@@ -660,7 +660,7 @@ $('bHelloYt').onclick=()=>{hideHello();sheet('lib',true);setTimeout(()=>$('q').f
 const qUI=()=>{$('qx').hidden=!$('q').value};
 $('q').addEventListener('input',()=>{qUI();clearTimeout(deb);const q=$('q').value.trim();
   if(!q){seq++;ytLoading=false;res=[];resQ='';nextTok='';renderLib();return}
-  renderLib();if(!key||parseLink(q)||q.length<2)return;deb=setTimeout(()=>ytSearch(q),450)});
+  renderLib();if(!key||parseLink(q)||q.length<2||(tab!=='all'&&tab!=='yt'))return;deb=setTimeout(()=>ytSearch(q),450)});
 $('qx').onclick=()=>{$('q').value='';qUI();$('q').dispatchEvent(new Event('input'));$('q').focus()};
 $('sf').onsubmit=e=>{e.preventDefault();clearTimeout(deb);const q=$('q').value.trim();if(!q)return;$('q').blur();if(parseLink(q))return openLink(q);if(key)ytSearch(q);else renderLib()};
 const savedYT=()=>sorted().filter(isY);
@@ -671,7 +671,7 @@ function listFor(k=tab){let l;
   return l}
 const match=(t,q)=>(t.title+' '+t.artist+' '+(t.album||'')).toLowerCase().includes(q);
 function rowHTML(t,k){const c=queue[qi]===t.id,y=isY(t);return `<button class="row${c?' cur':''}" data-k="${k}"><span class="th" style="background:${bgOf(t)}">${y?'<i class="yb"></i>':''}${c?'<span class="eq"><i></i><i></i><i></i></span>':''}</span><span><b>${t.fav?'<span style="display:inline;color:var(--ac)">♥ </span>':''}${esc(t.title)}</b><span>${esc(t.artist)}${t.album?' · '+esc(t.album):''}${y&&t.dur?' · '+fmt(t.dur):''}</span></span><span class="mo" data-mo="${esc(t.id)}" role="button" aria-label="Options">${IC.dots}</span></button>`}
-let shown=[];
+let shown=[],resShown=[];
 function tabCount(k){if(k==='new')return'';const n=listFor(k).length;return n?`<span class="n">${n}</span>`:''}
 function renderLib(){$('pkN').textContent=tracks.length?'· '+tracks.length+(tracks.length>1?' titres':' titre'):'';if(!$('lib').classList.contains('open'))return;
   $('tabs').innerHTML=[...BASE,...pls.map(p=>['p:'+p.id,p.name]),['new','+ Playlist']].map(([k,n])=>`<button class="tab" data-tab="${esc(k)}" aria-selected="${tab===k}">${esc(n)}${['fav','loc','yt','q'].includes(k)||k.startsWith('p:')?tabCount(k):''}</button>`).join('');
@@ -683,20 +683,22 @@ function renderLib(){$('pkN').textContent=tracks.length?'· '+tracks.length+(tra
     if(lk.list)h+=`<button class="hero" data-act="list"><span class="ic">${IC.list}</span><span><b>Importer cette playlist YouTube</b><small>Elle devient une playlist Musichi, enregistrée dans ta bibliothèque.</small></span></button>`;
     Ls.innerHTML=h;return}
   let l=listFor();if(q)l=l.filter(t=>match(t,ql));
-  if(q&&tab!=='all'&&tab!=='hist'&&tab!=='q'&&!tab.startsWith('p:')&&!l.length){l=sorted().filter(t=>match(t,ql))}
   if(tab==='q'){const c=cur();if(c&&!q)h+=`<div class="sec">En cours</div>`+(shown.push(c),rowHTML(c,'s:0'));h+=`<div class="sec">À suivre</div>`}
-  if(q&&l.length)h+=`<div class="sec">Dans ta bibliothèque</div>`;
+  const where=({all:'ta bibliothèque',loc:'tes fichiers',yt:'tes titres YouTube',hist:'tes écoutes',fav:'tes favoris',q:'la file'})[tab]||'cette playlist';
+  if(q)h+=l.length?`<div class="sec">Dans ${where}</div>`:`<p class="note s">Rien dans ${where} pour « ${esc(q.length>24?q.slice(0,24)+'…':q)} ».</p>`;
   h+=l.map((t,i)=>rowHTML(t,'l:'+i)).join('');
   if(tab.startsWith('p:')&&!q)h=`<button class="oi" data-plopt="${esc(tab.slice(2))}">${IC.pen} Renommer ou supprimer la playlist</button>`+h;
   if(!l.length&&!q)h+=`<p class="note">${({loc:'Aucun fichier pour l\'instant.<br>Touche Ajouter › Fichiers du téléphone.',yt:'Aucun titre YouTube enregistré.<br>Cherche un titre ou colle un lien, puis touche ♥ ou ••• › Enregistrer.',hist:'Tes écoutes apparaîtront ici.',fav:'Pas encore de favoris.<br>Touche deux fois une pochette pour en ajouter.',q:'La file est vide.'})[tab]||(tab.startsWith('p:')?'Playlist vide.<br>Touche ••• sur un morceau pour l\'ajouter.':'Ta bibliothèque est vide.<br>Ajoute tes fichiers ou cherche sur YouTube.')}</p>`;
-  if(q&&tab!=='q'){h+=`<div class="sec"><i class="yb"></i>Sur YouTube</div>`;
+  const lIds=new Set(l.map(t=>t.id));resShown=res.filter(id=>!lIds.has(id));
+  if(q&&tab!=='all'&&tab!=='yt')h+=`<button class="ghost" data-act="every">${IC.plus} Chercher « ${esc(q.length>20?q.slice(0,20)+'…':q)} » partout, YouTube compris</button>`;
+  if(q&&(tab==='all'||tab==='yt')){h+=`<div class="sec"><i class="yb"></i>Sur YouTube</div>`;
     if(!key)h+=`<p class="note s">Pour chercher par mots-clés, ajoute une clé API YouTube gratuite. Sans clé, colle n'importe quel lien YouTube ici.</p><button class="ghost" data-act="key">${IC.plus} Ajouter une clé API</button><a class="ghost" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${IC.out} Chercher « ${esc(q.length>24?q.slice(0,24)+'…':q)} » sur YouTube</a>`;
     else if(ytLoading&&!res.length)h+=`<p class="note s">Recherche…</p>`;
-    else if(res.length&&resQ===q)h+=res.map((id,i)=>rowHTML(getT(id),'r:'+i)).join('')+(nextTok?`<button class="ghost" data-act="moreres">${ytLoading?'Chargement…':'Plus de résultats'}</button>`:'');
+    else if(res.length&&resQ===q)h+=(resShown.length?'':`<p class="note s">Déjà tout dans ta bibliothèque.</p>`)+resShown.map((id,i)=>rowHTML(getT(id),'r:'+i)).join('')+(nextTok?`<button class="ghost" data-act="moreres">${ytLoading?'Chargement…':'Plus de résultats'}</button>`:'');
     else h+=`<p class="note s">Touche Entrée pour chercher.</p>`}
   shown=l;Ls.innerHTML=h;Ls.classList.toggle('paused',paused())}
 async function mkPl(){const n=$('plN').value.trim();if(!n)return;const p={id:'p'+Date.now().toString(36),name:n,ids:pendingAdd?[pendingAdd]:[]};if(pendingAdd)await saveYT(getT(pendingAdd));pendingAdd=null;pls.push(p);await put('p',p);tab='p:'+p.id;LS.set('tab',tab);toast('Playlist créée');renderLib()}
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;if(tab!=='new')LS.set('tab',tab);renderLib()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;if(tab!=='new')LS.set('tab',tab);renderLib();const q=$('q').value.trim();if(key&&q.length>1&&(tab==='all'||tab==='yt')&&resQ!==q&&!parseLink(q))ytSearch(q)});
 // glisser à gauche / à droite sur la liste = onglet suivant / précédent
 function goTab(k,dir){const Ls=$('lst');tab=k;LS.set('tab',k);Ls.style.transition='transform .16s ease-in,opacity .16s';Ls.style.transform=`translateX(${dir*-40}%)`;Ls.style.opacity='0';
   setTimeout(()=>{renderLib();Ls.scrollTop=0;Ls.style.transition='none';Ls.style.transform=`translateX(${dir*40}%)`;void Ls.offsetWidth;Ls.style.transition='transform .28s cubic-bezier(.2,.9,.2,1),opacity .2s';Ls.style.transform='';Ls.style.opacity='';
@@ -711,10 +713,10 @@ function goTab(k,dir){const Ls=$('lst');tab=k;LS.set('tab',k);Ls.style.transitio
 $('lst').addEventListener('click',e=>{const mo=e.target.closest('[data-mo]');if(mo){e.stopPropagation();trackOpts(getT(mo.dataset.mo));return}
   const po=e.target.closest('[data-plopt]');if(po){plOpts(po.dataset.plopt);return}
   const a=e.target.closest('[data-act]');if(a){const k=a.dataset.act,q=$('q').value.trim();
-    if(k==='link')openLink(q,'v');else if(k==='list')openLink(q,'list');else if(k==='moreres')ytSearch(resQ,true);else if(k==='key')settings('Colle ta clé API YouTube pour chercher directement depuis Musichi.');return}
+    if(k==='link')openLink(q,'v');else if(k==='list')openLink(q,'list');else if(k==='moreres')ytSearch(resQ,true);else if(k==='every'){goTab('all',-1);if(key&&!parseLink(q))ytSearch(q)}else if(k==='key')settings('Colle ta clé API YouTube pour chercher directement depuis Musichi.');return}
   const r=e.target.closest('.row');if(!r)return;const[kind,si]=r.dataset.k.split(':'),i=+si;
   let ids,id;
-  if(kind==='r'){ids=res.slice();id=ids[i]}
+  if(kind==='r'){ids=resShown.slice();id=ids[i]}
   else if(kind==='s'){toggle();return}
   else if(tab==='q'&&!$('q').value.trim()){qi=qi+1+i;load(true,1);return}
   else{ids=shown.map(t=>t.id);id=ids[i]}
