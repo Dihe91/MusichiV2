@@ -126,6 +126,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .acts{display:flex!important;gap:2px}
 .fav,.more{width:46px;height:46px;color:var(--mute);transition:transform .2s,color .2s}
 .acts [hidden]{display:none!important}
+#bAdd{color:var(--ac)}#bAdd:active{transform:scale(.88)}
+@media(max-width:639px){body.bg #stage{padding-top:44px}}
 #bCp,#bBuy{display:grid;place-items:center;width:42px;color:var(--ink)}#bBuy{color:var(--ac)}
 @media(max-width:400px){.acts .fav,.acts .more{width:40px}}
 .fav.on{color:var(--ac)}.fav.on svg{animation:bump .4s}
@@ -149,7 +151,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
     <div class="meta">
       <div class="mini" id="mini"></div>
       <div class="tt"><h1 id="tT">—</h1><p id="tA">&nbsp;</p></div>
-      <div class="acts"><button class="more" id="bCp" aria-label="Copier le lien YouTube" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button><a class="more" id="bBuy" aria-label="Acheter" target="_blank" rel="noopener" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+      <div class="acts"><button class="more" id="bAdd" aria-label="Ajouter des morceaux depuis tes fichiers" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9z"/><path d="M14 4v5h5M12 11v6M9 14h6"/></svg></button><button class="more" id="bCp" aria-label="Copier le lien YouTube" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button><a class="more" id="bBuy" aria-label="Acheter" target="_blank" rel="noopener" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
         <button class="fav" id="bFav" aria-label="Ajouter aux favoris" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.3-8.9-8.6C1.7 8.2 3.6 5 7 5c2 0 3.4 1 5 2.8C13.6 6 15 5 17 5c3.4 0 5.3 3.2 3.9 6.4C19 15.7 12 20 12 20z"/></svg></button>
         <button class="more" id="bMore" aria-label="Options du morceau"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
       </div>
@@ -541,9 +543,9 @@ const envAt=x=>{if(!env)return 0;const i=Math.floor(x/STEP);return i>=0&&i<env.l
 
 // ---------- lecture (fichiers + YouTube) ----------
 const cur=()=>getT(queue[qi]);
-const ct=()=>isY(cur())?(yReady&&yp.getCurrentTime?yp.getCurrentTime()||0:0):au.currentTime||0;
-const dur=()=>{const t=cur();if(isY(t)){const d=yReady&&yp.getDuration?yp.getDuration():0;return d>0&&!adOn?d:t.dur||0}return au.duration||0};
-const paused=()=>isY(cur())?!(yState===1||adOn||(yState===3&&wantPlay)):au.paused;
+const ct=()=>!cur()?0:isY(cur())?(yReady&&yp.getCurrentTime?yp.getCurrentTime()||0:0):au.currentTime||0;
+const dur=()=>{const t=cur();if(!t)return 0;if(isY(t)){const d=yReady&&yp.getDuration?yp.getDuration():0;return d>0&&!adOn?d:t.dur||0}return au.duration||0};
+const paused=()=>!cur()?true:isY(cur())?!(yState===1||adOn||(yState===3&&wantPlay)):au.paused;
 function seekTo(x){if(isY(cur())){if(yReady&&!adOn)yp.seekTo(Math.max(0,x),true)}else if(au.duration)au.currentTime=x}
 function play(){if(pend&&cur()){load(true);return}wantPlay=true;if(isY(cur())){if(yReady)yp.playVideo();else{const t=cur();yWant=()=>{yp.loadVideoById(t.yt);yState=3}}}else au.play().catch(()=>{});playUI()}
 function pause(){if(pend){bgStop();return}wantPlay=false;if(isY(cur())){if(yReady)yp.pauseVideo();if(adOn)adEnd()}else au.pause();playUI()}
@@ -552,7 +554,7 @@ function stopOther(){const o=other();clearTimeout(o._t);o.pause();if(o._url){URL
 function stopAudio(){stopOther();au.pause();if(au._url){URL.revokeObjectURL(au._url);au._url=null}au.removeAttribute('src');try{au.load()}catch(e){}}
 // son de fond : après un changement de mode, l'ancien titre continue pendant que l'écran montre le nouveau mode
 let pend=null;const ytOn=()=>pend?pend.y:isY(cur());
-function bgUI(){const e=$('bgp');if(!e)return;e.hidden=!pend;if(pend)$('bgpT').textContent=pend.t.title}
+function bgUI(){const e=$('bgp');if(!e)return;e.hidden=!pend;document.body.classList.toggle('bg',!!pend);if(pend)$('bgpT').textContent=pend.t.title}
 function bgStop(){if(!pend)return;const p=pend;pend=null;wantPlay=false;if(p.y)ytStop();else stopAudio();bgUI();playUI()}
 function load(go,dir=0){const t=cur();if(!t)return;endedFor=null;if(pend){pend=null;bgUI()}
   if(isY(t)){stopAudio();if(go)wantPlay=true;ytLoad(t,go);if(t.title==='Titre YouTube')oembed(t)}
@@ -607,8 +609,9 @@ $('bShuf').onclick=()=>{setShuf(!shuffle);toast(shuffle?'Lecture aléatoire':'Al
 $('bRep').onclick=()=>{setRep((repeat+1)%3);toast(['Répétition désactivée','Répéter la liste','Répéter ce morceau'][repeat])};
 if('mediaSession' in navigator){try{const ms=navigator.mediaSession;ms.setActionHandler('play',play);ms.setActionHandler('pause',pause);ms.setActionHandler('nexttrack',()=>step(1));ms.setActionHandler('previoustrack',()=>step(-1));ms.setActionHandler('seekto',e=>seekTo(e.seekTime))}catch(e){}}
 async function setFav(t,v){if(!t)return;t.fav=v;if(isY(t)&&v)await saveYT(t);else await persist(t);if(t===cur())favUI();renderLib();carUpd()}
-function favUI(){const t=cur(),on=!!(t&&t.fav),y=isY(t),bu=y?buyUrl(t):'';$('bCp').hidden=!y;$('bBuy').hidden=!bu;if(bu){$('bBuy').href=bu;$('bBuy').setAttribute('aria-label',LS.get('cbtnName','Acheter'))}$('bFav').classList.toggle('on',on);$('bFav').setAttribute('aria-pressed',on);$('bFav').querySelector('path').setAttribute('fill',on?'currentColor':'none')}
+function favUI(){const t=cur(),on=!!(t&&t.fav),y=isY(t),bu=y?buyUrl(t):'';$('bAdd').hidden=mode!=='off';$('bCp').hidden=!y;$('bBuy').hidden=!bu;if(bu){$('bBuy').href=bu;$('bBuy').setAttribute('aria-label',LS.get('cbtnName','Acheter'))}$('bFav').classList.toggle('on',on);$('bFav').setAttribute('aria-pressed',on);$('bFav').querySelector('path').setAttribute('fill',on?'currentColor':'none')}
 $('bFav').onclick=()=>{const t=cur();if(!t)return;setFav(t,!t.fav);if(t.fav){popHeart();toast(isY(t)?'Ajouté aux favoris et à ta bibliothèque':'Ajouté aux favoris')}};
+$('bAdd').onclick=()=>pickFiles();
 $('bCp').onclick=()=>{const t=cur();if(isY(t))copyLink(t)};
 $('bMore').onclick=()=>{const t=cur();if(t)trackOpts(t)};
 function popHeart(){const h=$('hpop');h.classList.remove('go');void h.offsetWidth;h.classList.add('go')}
@@ -988,7 +991,7 @@ async function migrate(){if(LS.get('mig',false))return;const o=k=>{try{const v=l
 // ---------- deux modes : hors ligne (tes fichiers) / YouTube ----------
 function restore(last,view){if(!last||!last.q)return;const q=last.q.filter(id=>{const t=getT(id);return inMode(t)&&(isY(t)||tracks.includes(t))});if(!q.length)return;queue=q;qi=Math.max(0,Math.min(q.indexOf(last.q[last.i]),q.length-1));
   if(!view)return load(false);const t=cur();env=t.env||null;peaks=null;if(isY(t))synEnv(t);renderNow();paint();markFlow();carUpd()}
-function modeUI(){$('mOff').setAttribute('aria-pressed',mode==='off');$('mYt').setAttribute('aria-pressed',mode==='yt');
+function modeUI(){try{favUI()}catch(e){}$('mOff').setAttribute('aria-pressed',mode==='off');$('mYt').setAttribute('aria-pressed',mode==='yt');
   $('q').placeholder=mode==='yt'?'Titre, artiste ou lien YouTube':'Titre, artiste, album';
   $('pkS').textContent=mode==='yt'?'Glisse vers le haut · recherche YouTube, tes favoris':'Glisse vers le haut · tes fichiers, sans internet';
   $('bImp').hidden=mode==='yt'}
@@ -1002,7 +1005,7 @@ function setMode(m,quiet){if(m===mode)return;const c=cur(),playing=!!c&&!paused(
   else{if(playing){pend={t:c,y:isY(c),q:queue.slice(),qi};msg='« '+c.title+' » continue en fond'}
     else if(!pend){if(isY(c))ytStop();else if(c)stopAudio();wantPlay=false}
     queue=[];qi=-1;env=null;restore(LS.get('last_'+m,null),true);if(!cur()){renderNow();paint()}}
-  bgUI();seq++;res=[];resQ='';modeUI();renderLib();renderFlow(true);playUI();if(!quiet)toast(msg)}
+  bgUI();times();drawWave();seq++;res=[];resQ='';modeUI();renderLib();renderFlow(true);playUI();if(!quiet)toast(msg)}
 $('bgp').onclick=()=>{bgStop();toast('Son de fond arrêté')};
 $('mOff').onclick=()=>setMode('off');$('mYt').onclick=()=>setMode('yt');
 function renderAll(){renderNow();renderLib();playUI()}
