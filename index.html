@@ -706,19 +706,24 @@ function tick(){const p=!paused(),target=p&&!adOn?(env?envAt(ct()):.35+.15*Math.
 // ---------- couvertures (écran ouvert) ----------
 function centerOn(el,smooth){const f=$('flow');f.scrollTo({left:el.offsetLeft-(f.clientWidth-el.offsetWidth)/2,behavior:smooth?'smooth':'auto'})}
 let flowIdx=0;
-function renderFlow(reset){const l=sorted(),f=$('flow');if(!l.length){f.innerHTML='<div class="emp">Ajoute tes fichiers ou enregistre des titres YouTube</div>';return}
-  f.innerHTML=l.map((t,i)=>`<button class="cv" data-k="${i}" aria-label="${esc(t.title+' – '+t.artist)}"><div class="f${cover(t)?' img':''}" style="background:${bgOf(t)}"><b>${esc(t.title)}</b><span>${esc(t.artist)}</span></div></button>`).join('');markFlow();
-  requestAnimationFrame(()=>{const ci=l.findIndex(t=>t.id===queue[qi]),el=f.children[reset&&ci>=0?ci:Math.min(flowIdx,f.children.length-1)];if(el)centerOn(el);tilt()})}
-function markFlow(){const l=sorted();[...$('flow').children].forEach(el=>{if(el.dataset.k)el.classList.toggle('cur',l[+el.dataset.k]?.id===queue[qi])})}
+// grand écran : la rangée de pochettes suit la file en cours (comme le deck du téléphone), sinon la bibliothèque du mode
+let flowSig='';const sigNow=()=>mode+'#'+queue.join('|');
+const flowList=()=>{const q=queue.map(getT).filter(Boolean);return q.length?q:sorted()};
+const curEl=()=>[...$('flow').children].find(el=>el.dataset.id&&el.dataset.id===queue[qi]);
+function recenter(smooth){const f=$('flow');if(!f.clientWidth)return;const el=curEl()||f.children[Math.min(flowIdx,f.children.length-1)];if(el&&el.dataset.id)centerOn(el,smooth);tilt()}
+function renderFlow(reset){const l=flowList(),f=$('flow');flowSig=sigNow();if(!l.length){f.innerHTML='<div class="emp">Ajoute tes fichiers ou enregistre des titres YouTube</div>';return}
+  f.innerHTML=l.map((t,i)=>`<button class="cv" data-k="${i}" data-id="${esc(t.id)}" aria-label="${esc(t.title+' – '+t.artist)}"><div class="f${cover(t)?' img':''}" style="background:${bgOf(t)}"><b>${esc(t.title)}</b><span>${esc(t.artist)}</span></div></button>`).join('');markFlow(true);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>recenter(false)))}
+function markFlow(quiet){if(!quiet&&sigNow()!==flowSig)return renderFlow(true);[...$('flow').children].forEach(el=>{if(el.dataset.id)el.classList.toggle('cur',el.dataset.id===queue[qi])});if(!quiet&&wide.matches)recenter(true)}
 function tilt(){const f=$('flow'),cx=f.scrollLeft+f.clientWidth/2;let best=0,bd=1e9;
-  [...f.children].forEach((el,i)=>{if(!el.dataset.k)return;const d=(el.offsetLeft+el.offsetWidth/2-cx)/el.offsetWidth,ad=Math.abs(d);if(ad<bd){bd=ad;best=i}const r=Math.max(-1,Math.min(1,d*1.6));
+  if(!f.clientWidth)return;[...f.children].forEach((el,i)=>{if(!el.dataset.k||!el.offsetWidth)return;const d=(el.offsetLeft+el.offsetWidth/2-cx)/el.offsetWidth,ad=Math.abs(d);if(ad<bd){bd=ad;best=i}const r=Math.max(-1,Math.min(1,d*1.6));
     el.style.transform=`translateZ(${-Math.min(ad,1.6)*120}px) rotateY(${-r*58}deg)`;el.style.zIndex=100-Math.round(ad*10);el.style.opacity=Math.max(.25,1-Math.max(0,ad-1.5)*.4)});flowIdx=best}
 let raf;$('flow').addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(tilt)},{passive:true});
 let flp,fdone=false;
-$('flow').addEventListener('pointerdown',e=>{const c=e.target.closest('.cv');if(!c)return;fdone=false;flp=setTimeout(()=>{fdone=true;const t=sorted()[+c.dataset.k];if(t)trackOpts(t)},560)});
+$('flow').addEventListener('pointerdown',e=>{const c=e.target.closest('.cv');if(!c)return;fdone=false;flp=setTimeout(()=>{fdone=true;const t=getT(c.dataset.id);if(t)trackOpts(t)},560)});
 ['pointerup','pointercancel','scroll'].forEach(ev=>$('flow').addEventListener(ev,()=>clearTimeout(flp),{passive:true}));
 $('flow').addEventListener('click',e=>{const c=e.target.closest('.cv');if(!c||fdone)return;const k=+c.dataset.k;if(k!==flowIdx){centerOn(c,true);return}
-  const l=sorted();if(queue[qi]===l[k].id){toggle();return}start(l.map(t=>t.id),k)});
+  const id=c.dataset.id;if(queue[qi]===id&&!pend){toggle();return}const qk=queue.indexOf(id);if(qk>-1){qi=qk;load(true,1);return}start(flowList().map(t=>t.id),k)});
 
 // ---------- bibliothèque ----------
 // Onglets : Tout (fichiers + YouTube enregistrés) · Mes fichiers · YouTube · Écoutés · Favoris · À suivre · playlists
@@ -966,8 +971,8 @@ $('carFav').onclick=()=>{const t=cur();if(t)setFav(t,!t.fav)};$('carShuf').oncli
 {const z=$('cinfo');let x0=null;z.addEventListener('pointerdown',e=>{x0=e.clientX});z.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>60)step(dx<0?1:-1)})}
 
 document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key===' '){e.preventDefault();toggle()}else if(e.key==='ArrowRight'&&!e.target.closest('#waveBox'))step(1);else if(e.key==='ArrowLeft'&&!e.target.closest('#waveBox'))step(-1);else if(e.key==='Escape'){sheet('lib',false);sheet('opt',false)}});
-wide.addEventListener('change',()=>{renderNow();if(wide.matches)renderFlow(true);peaks=null;setTimeout(drawWave,50)});
-addEventListener('resize',()=>{place(0);peaks=null;drawWave();if(wide.matches)tilt()});
+wide.addEventListener('change',()=>{renderNow();if(wide.matches){renderFlow(true);setTimeout(()=>recenter(false),250);setTimeout(()=>recenter(false),700)}peaks=null;setTimeout(drawWave,50)});
+let rzT;addEventListener('resize',()=>{place(0);peaks=null;drawWave();if(wide.matches){tilt();clearTimeout(rzT);rzT=setTimeout(()=>{if(!$('flow').querySelector('.cv'))renderFlow(true);else recenter(false)},200)}});
 
 // ---------- reprise des données de MusichiYtb2 (même site github.io) ----------
 async function migrate(){if(LS.get('mig',false))return;const o=k=>{try{const v=localStorage.getItem('musichi.'+k);return v==null?null:JSON.parse(v)}catch(e){return null}};
