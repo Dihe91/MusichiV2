@@ -233,7 +233,7 @@ body.empty #app{visibility:hidden}
     <button class="big" id="bHello"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Ajouter ma musique</button>
     <button class="big g" id="bHelloYt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Chercher sur YouTube</button>
   </div>
-  <small>MP3, M4A, WAV depuis l'app Fichiers · ou un lien YouTube à coller</small>
+  <small>MP3, M4A, WAV depuis l'app Fichiers · ou un lien YouTube à coller · <button class="lnk" id="bHelp" style="display:inline;color:var(--ac);font-weight:600">Comment ça marche ?</button></small>
 </section>
 
 <style>
@@ -315,7 +315,34 @@ a.ghost{color:var(--ink);text-decoration:none;width:max-content}
 #opt label.lb{display:block;font-weight:600;font-size:15px;margin:14px 4px 6px}
 #opt p{color:var(--mute);font-size:13.5px;margin:8px 4px 4px;line-height:1.45;-webkit-user-select:text;user-select:text}
 #opt p a{color:var(--ac)}
-#opt details{margin:10px 4px}#opt summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
+#opt details{margin:10px 4px}
+#opt h4.sh{margin:22px 4px 4px;font:700 12.5px/1 var(--d);letter-spacing:.02em;color:var(--mute);text-transform:none}
+#opt .hl{color:var(--ink);background:rgba(255,255,255,.08);padding:10px 12px;border-radius:12px}
+.gcard{display:grid!important;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 35%,transparent),rgba(255,255,255,.06));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.gcard b{display:block}.gcard small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.gi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#0b0a0f;font:800 20px var(--d)}
+.kst{display:flex;flex-direction:column;gap:2px;margin:8px 0 0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border-left:3px solid var(--mute)}
+.kst.ok{border-color:#3ddc84}.kst.ko{border-color:var(--yt)}.kst small{color:var(--mute);font-size:13px}
+.lnk{display:inline-flex!important;color:var(--ac);font-weight:600;font-size:14px;min-height:40px;align-items:center;padding:0 4px}
+.lnk.back{color:var(--mute);margin:-4px 0 0}
+.chk span small{display:block;color:var(--mute);font-size:12.5px}
+.oi small.r{margin-left:auto;color:var(--mute);font-size:12.5px;text-align:right}
+.ver{text-align:center;margin-top:18px!important;font-size:12px!important}
+.okb.wide{width:100%;margin:6px 0 4px}
+.gnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -4px 6px;padding:0 4px}.gnav::-webkit-scrollbar{display:none}
+.gnav a{flex:none;min-height:34px;display:flex;align-items:center;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600}
+.gs{padding:14px 2px 6px;border-top:1px solid rgba(255,255,255,.08);scroll-margin-top:10px}
+.gs h4{margin:0 2px 8px;font:700 17px/1.2 var(--d);letter-spacing:-.02em}.gs h4 small{display:block;font:500 12.5px/1.4 -apple-system,system-ui,sans-serif;color:var(--ac);margin-top:4px}
+.gs.key{background:color-mix(in srgb,var(--ac) 10%,transparent);border-radius:18px;padding:14px 10px 8px;border:0;margin:8px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g2>div{padding:10px;border-radius:14px;background:rgba(255,255,255,.06)}.g2 p{margin:4px 0 0!important}
+.g2 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yt);margin-right:6px}
+.gl2{margin:0;padding:0 0 0 4px;list-style:none;display:grid;gap:8px;font-size:14.5px;color:var(--mute);-webkit-user-select:text;user-select:text}.gl2 b{color:var(--ink)}
+.steps{list-style:none;margin:6px 0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.gn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#0b0a0f;font:800 14px var(--d)}
+.steps b{display:block;font-size:15px}.steps p{margin:3px 0 0!important}.steps p b{display:inline;color:var(--ink)}
+.steps a,.gs p a{color:var(--ac);font-weight:600;word-break:break-word}
+.chk{align-items:flex-start}.chk input{margin-top:2px}#opt summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
 .oi{display:flex!important;justify-content:flex-start!important;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 12px;border-radius:14px;font-size:16px;text-align:left;color:var(--ink);text-decoration:none}
 .oi:active{background:rgba(255,255,255,.08)}.oi.red{color:#ff6b6b}
 .oi svg{flex:none;opacity:.85}
@@ -385,6 +412,7 @@ const IC={heart:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" str
   out:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
   save:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
   bag:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+  car:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17v2M19 17v2M3 13l2-6a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg>',
   play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.9l11.3-7.2a1 1 0 0 0 0-1.8L8.5 3.9A1 1 0 0 0 7 4.8z"/></svg>',
   pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5.5" y="4.5" width="4.6" height="15" rx="1.4"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="1.4"/></svg>'};
 
@@ -752,7 +780,7 @@ function renderLib(){paintDeck();{const n=sorted().length;$('pkN').textContent=n
   if(q&&mode==='off')h+=`<button class="ghost" data-act="toyt"><i class="yb" style="position:relative;display:inline-block;width:15px;height:11px;border-radius:3px;background:var(--yt)"></i> Chercher « ${esc(q.length>20?q.slice(0,20)+'…':q)} » en mode YouTube</button>`;
   else if(q&&tab!=='all')h+=`<button class="ghost" data-act="every">${IC.plus} Chercher « ${esc(q.length>20?q.slice(0,20)+'…':q)} » sur YouTube</button>`;
   if(q&&mode==='yt'&&tab==='all'){h+=`<div class="sec"><i class="yb"></i>Sur YouTube</div>`;
-    if(!key)h+=`<p class="note s">Pour chercher par mots-clés, ajoute une clé API YouTube gratuite. Sans clé, colle n'importe quel lien YouTube ici.</p><button class="ghost" data-act="key">${IC.plus} Ajouter une clé API</button><a class="ghost" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${IC.out} Chercher « ${esc(q.length>24?q.slice(0,24)+'…':q)} » sur YouTube</a>`;
+    if(!key)h+=`<p class="note s">Pour chercher par mots-clés, il faut une clé YouTube gratuite (5 min). Sans clé, colle n'importe quel lien YouTube ici.</p><button class="ghost" data-act="key">${IC.plus} Obtenir ma clé, pas à pas</button><a class="ghost" href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${IC.out} Chercher « ${esc(q.length>24?q.slice(0,24)+'…':q)} » sur YouTube</a>`;
     else if(ytLoading&&!res.length)h+=`<p class="note s">Recherche…</p>`;
     else if(res.length&&resQ===q)h+=(resShown.length?'':`<p class="note s">Déjà tout dans ta bibliothèque.</p>`)+resShown.map((id,i)=>rowHTML(getT(id),'r:'+i)).join('')+(nextTok?`<button class="ghost" data-act="moreres">${ytLoading?'Chargement…':'Plus de résultats'}</button>`:'');
     else h+=`<p class="note s">Touche Entrée pour chercher.</p>`}
@@ -774,7 +802,7 @@ function goTab(k,dir){const Ls=$('lst');tab=k;artSel=null;LS.set('tab_'+mode,k);
 $('lst').addEventListener('click',e=>{const ar=e.target.closest('[data-art]');if(ar){artSel=ar.dataset.art;renderLib();$('lst').scrollTop=0;return}const mo=e.target.closest('[data-mo]');if(mo){e.stopPropagation();trackOpts(getT(mo.dataset.mo));return}
   const po=e.target.closest('[data-plopt]');if(po){plOpts(po.dataset.plopt);return}
   const a=e.target.closest('[data-act]');if(a){const k=a.dataset.act,q=$('q').value.trim();
-    if(k==='link')openLink(q,'v');else if(k==='list')openLink(q,'list');else if(k==='moreres')ytSearch(resQ,true);else if(k==='every'){goTab('all',-1);if(key&&!parseLink(q))ytSearch(q)}else if(k==='artback'){artSel=null;renderLib();$('lst').scrollTop=0}else if(k==='toyt'){setMode('yt');if(key&&!parseLink(q))ytSearch(q)}else if(k==='key')settings('Colle ta clé API YouTube pour chercher directement depuis Musichi.');return}
+    if(k==='link')openLink(q,'v');else if(k==='list')openLink(q,'list');else if(k==='moreres')ytSearch(resQ,true);else if(k==='every'){goTab('all',-1);if(key&&!parseLink(q))ytSearch(q)}else if(k==='artback'){artSel=null;renderLib();$('lst').scrollTop=0}else if(k==='toyt'){setMode('yt');if(key&&!parseLink(q))ytSearch(q)}else if(k==='key')guide('g-cle');return}
   const r=e.target.closest('.row');if(!r)return;const[kind,si]=r.dataset.k.split(':'),i=+si;
   let ids,id;
   if(kind==='r'){ids=resShown.slice();id=ids[i]}
@@ -825,7 +853,8 @@ $('optBox').addEventListener('click',async e=>{const b=e.target.closest('[data-o
   else if(o==='np'){pendingAdd=id;tab='new';$('q').value='';qUI();sheet('opt',false);sheet('lib',true)}
   else if(o==='rm'){const pl=pls.find(x=>x.id===p);pl.ids=pl.ids.filter(x=>x!==id);await put('p',pl);sheet('opt',false);renderLib()}
   else if(o==='ren'){const pl=pls.find(x=>x.id===p),v=$('rnN').value.trim();if(v){pl.name=v;await put('p',pl)}sheet('opt',false);renderLib()}
-  else if(o==='setbuy'){settings('Règle ici le bouton '+LS.get('cbtnName','Acheter')+' : un lien avec {titre} et {artiste}, par exemple une recherche Apple Music.')}
+  else if(o==='setbuy'){settings('',"buy")}
+  else if(o==='guide'){guide()}else if(o==='guidekey'){guide('g-cle')}else if(o==='set'){settings()}else if(o==='pastekey'){settings('','key')}else if(o==='org'){orgTabs()}
   else if(o==='tup'||o==='tdn'){const ks=tabsAll().map(x=>x[0]),i=ks.indexOf(b.dataset.k),j=i+(o==='tup'?-1:1);if(j>=0&&j<ks.length){[ks[i],ks[j]]=[ks[j],ks[i]];LS.set('tabord_'+mode,ks)}orgTabs();renderLib()}
   else if(o==='tvis'){let h=tabHidden();const k=b.dataset.k;h=h.includes(k)?h.filter(x=>x!==k):[...h,k];if(tabsAll().every(x=>h.includes(x[0])))return toast('Garde au moins un onglet');LS.set('tabhide_'+mode,h);orgTabs();renderLib()}
   else if(o==='treset'){LS.set('tabord_'+mode,[]);LS.set('tabhide_'+mode,[]);orgTabs();renderLib();toast('Ordre d\'origine')}
@@ -839,21 +868,70 @@ $('optBox').addEventListener('click',async e=>{const b=e.target.closest('[data-o
     sheet('opt',false);renderLib();if(!tracks.length&&!recent.length&&!cur()){$('hello').hidden=false;document.body.classList.add('empty')}}});
 
 // ---------- réglages ----------
-function settings(msg){opt(`<h3>Réglages</h3>${msg?`<p>${esc(msg)}</p>`:''}
-  <label class="lb" for="kIn">Clé API YouTube (recherche)</label>
-  <form class="newpl" id="kf"><input class="fld" id="kIn" value="${esc(key)}" placeholder="AIza…" autocomplete="off" spellcheck="false" aria-label="Clé API YouTube"><button class="okb">OK</button></form>
-  <p>Gratuit : dans <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Google Cloud Console</a>, crée un projet, active « YouTube Data API v3 », puis Identifiants › Créer une clé API. La clé reste sur cet appareil.</p>
-  <label class="lb" for="cbN">Bouton Acheter (titres YouTube)</label>
-  <form id="cf" style="display:grid;gap:8px"><input class="fld" id="cbN" value="${esc(LS.get('cbtnName','Acheter'))}" placeholder="Nom du bouton" maxlength="20" aria-label="Nom du bouton"><input class="fld" id="cbU" value="${esc(LS.get('cbtnUrl',''))}" placeholder="https://music.apple.com/fr/search?term={titre}" autocomplete="off" spellcheck="false" inputmode="url" aria-label="Lien du bouton"><button class="okb">Enregistrer</button></form>
-  <p>{titre} et {artiste} sont remplacés par ceux du morceau. Laisse vide pour cacher le bouton.</p>
-  <label class="chk"><input type="checkbox" id="adm" ${adMuteOn()?'checked':''}>Couper le son des pubs YouTube et jouer une musique d'attente</label>
+// ---------- réglages, rangés par thème ----------
+async function checkKey(k){if(!k)return'none';try{const u=new URL('https://www.googleapis.com/youtube/v3/videos');u.searchParams.set('part','id');u.searchParams.set('id','dQw4w9WgXcQ');u.searchParams.set('key',k);const r=await fetch(u);const j=await r.json();if(r.ok)return'ok';const m=(j.error&&j.error.message)||'';return /quota/i.test(m)?'quota':/not been used|disabled/i.test(m)?'off':/referer|referrer|blocked/i.test(m)?'ref':'bad'}catch(e){return'net'}}
+const KEYMSG={none:['Pas encore de clé','La recherche YouTube par mots-clés est désactivée. Les liens collés marchent quand même.'],ok:['Clé active ✓','La recherche YouTube marche.'],quota:['Quota du jour atteint','Environ 100 recherches par jour. Ça repart vers 9 h (heure de Paris).'],off:['API pas activée','Dans Google Cloud, active « YouTube Data API v3 » (étape 3 du guide).'],ref:['Clé bloquée pour ce site','Dans les restrictions de la clé, ajoute https://dihe91.github.io/* (étape 6 du guide).'],bad:['Clé refusée','Vérifie que tu as collé la clé entière (elle commence par AIza).'],net:['Pas de connexion','Impossible de vérifier la clé sans internet.'],wait:['Vérification…','']};
+function keyStatus(st){const[a,b]=KEYMSG[st]||KEYMSG.bad;const e=$('kSt');if(!e)return;e.className='kst '+(st==='ok'?'ok':st==='wait'?'':'ko');e.innerHTML=`<b>${a}</b>${b?`<small>${b}</small>`:''}`}
+function settings(msg,open){opt(`<h3>Réglages</h3>${msg?`<p class="hl">${esc(msg)}</p>`:''}
+  <button class="gcard" data-o="guide"><span class="gi">?</span><span><b>Guide de démarrage</b><small>Comment marche Musichi, et comment obtenir ta clé YouTube pas à pas</small></span><span>›</span></button>
+  <h4 class="sh">YouTube</h4>
+  <div class="kst" id="kSt"></div>
+  <label class="lb" for="kIn">Clé API YouTube</label>
+  <form class="newpl" id="kf"><input class="fld" id="kIn" value="${esc(key)}" placeholder="Colle ta clé ici (AIza…)" autocomplete="off" spellcheck="false" aria-label="Clé API YouTube"><button class="okb">OK</button></form>
+  <button class="lnk" data-o="guidekey">Je n'ai pas de clé : comment l'obtenir ›</button>
+  <label class="chk"><input type="checkbox" id="adm" ${adMuteOn()?'checked':''}><span>Couper le son des pubs<small>et jouer une musique d'attente à la place</small></span></label>
   <details><summary>Écouter YouTube écran verrouillé</summary><p>L'iPhone met YouTube en pause au verrouillage. 1. Ouvre Musichi dans Safari et lance un titre. 2. Mets en pause depuis le Centre de contrôle. 3. Verrouille, rallume sans déverrouiller, appuie sur lecture. Tes fichiers, eux, continuent normalement.</p></details>
-  <button class="oi" data-o="car">${IC.list} Mode voiture</button>
-  <button class="oi red" data-o="wipe">${IC.trash} Effacer l'historique des écoutes</button>`);
-  $('kf').onsubmit=e=>{e.preventDefault();key=$('kIn').value.trim();LS.set('key',key);sheet('opt',false);toast(key?'Clé enregistrée':'Clé supprimée');const q=$('q').value.trim();if(key&&q&&!parseLink(q))ytSearch(q);renderLib()};
-  $('cf').onsubmit=e=>{e.preventDefault();const n=$('cbN').value.trim()||'Acheter',u=$('cbU').value.trim();if(u&&!/^https?:\/\//i.test(u))return toast('Le lien doit commencer par https://');LS.set('cbtnName',n);LS.set('cbtnUrl',u);sheet('opt',false);toast(u?'Bouton enregistré':'Bouton masqué')};
-  $('adm').onchange=e=>{LS.set('admute',e.target.checked);if(!e.target.checked&&adOn)adEnd()}}
+  <h4 class="sh">Lecture</h4>
+  <label class="chk"><input type="checkbox" id="mixC" ${mixOn?'checked':''}><span>Transitions mixées<small>tes fichiers s'enchaînent en douceur, sans blanc</small></span></label>
+  <button class="oi" data-o="car">${IC.car} Mode voiture<small class="r">gros boutons, écran allumé</small></button>
+  <h4 class="sh">Bibliothèque</h4>
+  <button class="oi" data-o="org">${IC.list} Organiser les onglets<small class="r">${mode==='yt'?'mode YouTube':'mode hors ligne'}</small></button>
+  <button class="oi red" data-o="wipe">${IC.trash} Effacer l'historique des écoutes</button>
+  <details id="adv" ${open==='buy'?'open':''}><summary>Avancé</summary>
+  <label class="lb" for="cbN">Bouton personnalisé (titres YouTube)</label>
+  <form id="cf" style="display:grid;gap:8px"><input class="fld" id="cbN" value="${esc(LS.get('cbtnName','Acheter'))}" placeholder="Nom du bouton" maxlength="20" aria-label="Nom du bouton"><input class="fld" id="cbU" value="${esc(LS.get('cbtnUrl',''))}" placeholder="https://music.apple.com/fr/search?term={titre}" autocomplete="off" spellcheck="false" inputmode="url" aria-label="Lien du bouton"><button class="okb">Enregistrer</button></form>
+  <p>{titre} et {artiste} sont remplacés par ceux du morceau. Laisse vide pour cacher le bouton.</p></details>
+  <p class="ver">Musichi · tes fichiers restent sur ce téléphone, ta clé aussi.</p>`);
+  keyStatus(key?'wait':'none');if(key)checkKey(key).then(keyStatus);
+  if(open==='key')setTimeout(()=>{$('kIn').focus()},350);if(open==='buy')setTimeout(()=>$('adv').scrollIntoView({block:'center',behavior:'smooth'}),350);
+  $('kf').onsubmit=async e=>{e.preventDefault();const v=$('kIn').value.trim().replace(/\s+/g,'');$('kIn').value=v;key=v;LS.set('key',key);$('kIn').blur();
+    if(!v){keyStatus('none');toast('Clé supprimée');renderLib();return}keyStatus('wait');const st=await checkKey(v);keyStatus(st);toast(st==='ok'?'Clé enregistrée et active':'Clé enregistrée, voir le message');
+    const q=$('q').value.trim();if(st==='ok'&&q&&!parseLink(q)&&mode==='yt')ytSearch(q);renderLib()};
+  $('cf').onsubmit=e=>{e.preventDefault();const n=$('cbN').value.trim()||'Acheter',u=$('cbU').value.trim();if(u&&!/^https?:\/\//i.test(u))return toast('Le lien doit commencer par https://');LS.set('cbtnName',n);LS.set('cbtnUrl',u);favUI();toast(u?'Bouton enregistré':'Bouton masqué')};
+  $('adm').onchange=e=>{LS.set('admute',e.target.checked);if(!e.target.checked&&adOn)adEnd()};
+  $('mixC').onchange=e=>{mixOn=e.target.checked;LS.set('mix',mixOn);mixUI()}}
+// ---------- guide pour débuter ----------
+function guide(at){const st=(n,t,b)=>`<li><span class="gn">${n}</span><div><b>${t}</b>${b?`<p>${b}</p>`:''}</div></li>`;
+  opt(`<button class="lnk back" data-o="set">‹ Réglages</button><h3>Guide de démarrage</h3>
+  <nav class="gnav"><a href="#g-modes">Les modes</a><a href="#g-gestes">Les gestes</a><a href="#g-ajout">Ajouter</a><a href="#g-ranger">Ranger</a><a href="#g-cle">Clé YouTube</a><a href="#g-app">Installer</a></nav>
+  <section class="gs" id="g-modes"><h4>1. Deux modes, un bouton</h4>
+  <div class="g2"><div><b>Hors ligne</b><p>Tes fichiers audio (MP3, M4A, WAV…). Ils sont rangés sur ton téléphone et marchent sans internet.</p></div><div><b><i class="dot"></i>YouTube</b><p>Tout YouTube : recherche, liens, playlists. Il faut du réseau.</p></div></div>
+  <p>Le bouton en haut passe d'un mode à l'autre. Le son continue jusqu'à ce que tu lances un titre dans l'autre mode. Chaque mode a ses favoris, ses onglets et sa file d'attente.</p></section>
+  <section class="gs" id="g-gestes"><h4>2. Les gestes sur la pochette</h4>
+  <ul class="gl2"><li><b>Toucher</b> lecture ou pause</li><li><b>Toucher deux fois</b> ajoute aux favoris ♥</li><li><b>Glisser à gauche</b> titre suivant</li><li><b>Glisser à droite</b> titre précédent</li><li><b>Toucher une pochette de côté</b> va à ce titre</li><li><b>Glisser vers le haut</b> ouvre la bibliothèque</li><li><b>Glisser la forme d'onde</b> avance ou recule dans le titre</li></ul></section>
+  <section class="gs" id="g-ajout"><h4>3. Ajouter de la musique</h4>
+  <ol class="steps">${st(1,'Tes fichiers','Mode Hors ligne › bibliothèque › <b>Ajouter</b> › choisis tes morceaux dans l\'app Fichiers. Pochette, titre et artiste sont lus automatiquement.')}${st(2,'Un lien YouTube','Dans l\'app YouTube : Partager › Copier le lien. Dans Musichi, colle-le dans la barre de recherche de la bibliothèque : il se lance. Un lien de playlist s\'importe en entier.')}${st(3,'Chercher sur YouTube','Mode YouTube › tape un titre ou un artiste dans la recherche. Il faut d\'abord une clé API gratuite (voir plus bas).')}</ol></section>
+  <section class="gs" id="g-ranger"><h4>4. Ranger ta musique</h4>
+  <ul class="gl2"><li><b>♥</b> met un titre en favori. Pour YouTube, il est aussi enregistré dans ta bibliothèque.</li><li><b>•••</b> sur un titre : lire ensuite, file d'attente, playlists, copier le lien…</li><li><b>Glisser à gauche ou à droite sur la liste</b> change d'onglet.</li><li><b>⇅ Organiser</b> (ou appui long sur un onglet) range ou masque les onglets.</li><li><b>Artistes</b> (hors ligne) : tes artistes de A à Z.</li></ul></section>
+  <section class="gs key" id="g-cle"><h4>5. Obtenir ta clé YouTube <small>gratuit · 5 min · sans carte bancaire</small></h4>
+  <p>La clé sert seulement à <b>chercher</b> sur YouTube depuis Musichi (environ 100 recherches par jour). Écouter, coller un lien ou utiliser tes favoris marche sans clé. Fais-le une seule fois, idéalement sur un ordinateur ou en mode « site pour ordinateur » dans Safari.</p>
+  <ol class="steps">
+  ${st(1,'Ouvre Google Cloud','<a href="https://console.cloud.google.com/" target="_blank" rel="noopener">console.cloud.google.com</a> › connecte-toi avec ton compte Google (le même que Gmail) › accepte les conditions si on te les demande.')}
+  ${st(2,'Crée un projet','En haut à gauche, le sélecteur de projet › <b>Nouveau projet</b> › nom : <b>Musichi</b> › <b>Créer</b>. Attends quelques secondes, puis vérifie que « Musichi » est bien sélectionné en haut.')}
+  ${st(3,'Active l\'API YouTube','Ouvre <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">la page YouTube Data API v3</a> › bouton bleu <b>Activer</b>.')}
+  ${st(4,'Crée la clé','Ouvre <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Identifiants</a> › <b>+ Créer des identifiants</b> › <b>Clé API</b>. Une fenêtre affiche ta clé : une longue suite qui commence par <b>AIza</b>.')}
+  ${st(5,'Copie-la','Touche l\'icône de copie à côté de la clé. Ne la partage avec personne : elle est liée à ton compte.')}
+  ${st(6,'Protège-la (conseillé)','Sur la clé, <b>Modifier</b> › Restrictions relatives aux applications : <b>Sites Web</b> › ajoute <b>https://dihe91.github.io/*</b>. Restrictions relatives aux API : <b>YouTube Data API v3</b> › <b>Enregistrer</b>. Ainsi, même copiée, ta clé ne marche que dans Musichi.')}
+  ${st(7,'Colle-la dans Musichi','Réglages › Clé API YouTube › colle › <b>OK</b>. Musichi vérifie tout de suite : « Clé active ✓ » veut dire que c\'est bon.')}
+  </ol>
+  <button class="okb wide" data-o="pastekey">J'ai ma clé : la coller</button>
+  <details><summary>Ça ne marche pas ?</summary><p><b>« API pas activée »</b> : refais l'étape 3, avec le bon projet sélectionné en haut.<br><b>« Clé bloquée pour ce site »</b> : à l'étape 6, l'adresse doit être exactement https://dihe91.github.io/*<br><b>« Quota atteint »</b> : tu as fait environ 100 recherches aujourd'hui, ça repart vers 9 h. Les liens collés marchent toujours.<br><b>Une nouvelle clé met parfois quelques minutes</b> à fonctionner.</p></details></section>
+  <section class="gs" id="g-app"><h4>6. L'installer comme une vraie app</h4>
+  <p>Dans Safari : bouton <b>Partager</b> › <b>Sur l'écran d'accueil</b> › Ajouter. Musichi s'ouvre alors en plein écran, comme une app. Tes données restent dans ce téléphone : si tu supprimes l'app de l'écran d'accueil, tes fichiers importés partent avec.</p></section>`);
+  if(at)setTimeout(()=>{const e=$(at);if(e)e.scrollIntoView({block:'start',behavior:'smooth'})},380)}
+$('optBox').addEventListener('click',e=>{const a=e.target.closest('.gnav a');if(!a)return;e.preventDefault();const t=$(a.getAttribute('href').slice(1));if(t)t.scrollIntoView({block:'start',behavior:'smooth'})});
 $('bSet').onclick=()=>settings();
+$('bHelp').onclick=()=>guide();
 
 // ---------- mode voiture ----------
 function carUpd(){if($('car').hidden)return;const t=cur();$('carT').textContent=t?t.title:'Rien en lecture';$('carA').textContent=t?t.artist:'';$('carCv').style.background=t?bgOf(t):'rgba(255,255,255,.08)';
