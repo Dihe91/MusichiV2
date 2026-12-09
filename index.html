@@ -301,6 +301,8 @@ a.ghost{color:var(--ink);text-decoration:none;width:max-content}
 .qa2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 12px}
 .big2{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:86px;padding:10px;border-radius:18px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;text-align:center}
 .big2:active{transform:scale(.96)}.big2.buy{background:var(--ac);color:#0b0a0f;box-shadow:0 12px 30px -12px var(--ac)}
+.big2.done{background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 2px var(--ac)}
+.addp[hidden]{display:none!important}
 .big2 small{font-weight:500;font-size:12px;color:var(--mute)}
 .orow{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px auto;align-items:center;gap:6px;min-height:52px;padding:0 4px 0 12px;border-radius:14px}
 .orow:nth-child(odd){background:rgba(255,255,255,.04)}
@@ -818,7 +820,7 @@ $('optBox').addEventListener('click',async e=>{const b=e.target.closest('[data-o
   else if(o==='qa'){if(!queue.length)start([id],0,false);else if(!queue.slice(qi+1).includes(id))queue.push(id);toast('Ajouté à la file');sheet('opt',false);renderLib()}
   else if(o==='rmq'){const c=queue[qi];const j=queue.indexOf(id,qi+1);if(j>-1)queue.splice(j,1);qi=queue.indexOf(c);sheet('opt',false);renderLib()}
   else if(o==='sv'){await saveYT(t);toast('Enregistré dans ta bibliothèque');sheet('opt',false);renderLib()}
-  else if(o==='cp'){copyLink(t);sheet('opt',false)}
+  else if(o==='cp'){copyLink(t);b.classList.add('done');b.lastChild.textContent='Lien copié ✓';clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('done');b.lastChild.textContent='Copier le lien'},2200)}
   else if(o==='add'){const pl=pls.find(x=>x.id===p);if(!pl.ids.includes(id))pl.ids.push(id);await saveYT(t);await put('p',pl);toast('Ajouté à « '+pl.name+' »');sheet('opt',false);renderLib()}
   else if(o==='np'){pendingAdd=id;tab='new';$('q').value='';qUI();sheet('opt',false);sheet('lib',true)}
   else if(o==='rm'){const pl=pls.find(x=>x.id===p);pl.ids=pl.ids.filter(x=>x!==id);await put('p',pl);sheet('opt',false);renderLib()}
@@ -884,7 +886,7 @@ function restore(last){if(!last||!last.q)return;const q=last.q.filter(id=>{const
 function modeUI(){$('mOff').setAttribute('aria-pressed',mode==='off');$('mYt').setAttribute('aria-pressed',mode==='yt');
   $('q').placeholder=mode==='yt'?'Titre, artiste ou lien YouTube':'Titre, artiste, album';
   $('pkS').textContent=mode==='yt'?'Glisse vers le haut · recherche YouTube, tes favoris':'Glisse vers le haut · tes fichiers, sans internet';
-  $('bImp').lastChild.textContent=mode==='yt'?'Lien':'Ajouter'}
+  $('bImp').hidden=mode==='yt'}
 // changer de mode ne coupe pas le son : le titre en cours continue jusqu'à ce que tu lances un titre de l'autre mode
 function setMode(m,quiet){if(m===mode)return;const c=cur(),keep=!!c&&!paused();
   if(c)LS.set('last_'+(isY(c)?'yt':'off'),{q:queue,i:qi});
