@@ -29,3 +29,8 @@ Settings → Pages → Deploy from a branch → `main` / `(root)`. L'app sera su
 - La lecture YouTube s'arrête quand l'écran est verrouillé (astuce dans les réglages). Les fichiers continuent normalement.
 - Musichi affiche la pochette à la place de la vidéo, ce qui va contre les règles de YouTube.
 - Certaines vidéos refusent la lecture intégrée : Musichi passe au titre suivant.
+
+## Hors ligne et sauvegarde
+
+- `sw.js` garde une copie de l'app sur le téléphone : elle s'ouvre sans internet. Avec du réseau, la page est rechargée normalement, donc les mises à jour arrivent toujours.
+- Réglages › Sauvegarde crée un fichier `.musichi` (léger, ou complet avec l'audio) et sait le restaurer sans doublons.
