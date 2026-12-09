@@ -319,6 +319,13 @@ a.ghost{color:var(--ink);text-decoration:none;width:max-content}
 #opt h4.sh{margin:22px 4px 4px;font:700 12.5px/1 var(--d);letter-spacing:.02em;color:var(--mute);text-transform:none}
 #opt .hl{color:var(--ink);background:rgba(255,255,255,.08);padding:10px 12px;border-radius:12px}
 .gcard{display:grid!important;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 35%,transparent),rgba(255,255,255,.06));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.cats{display:grid;gap:8px;margin-top:12px}
+.cat{display:grid!important;grid-template-columns:40px minmax(0,1fr) auto auto;gap:12px;align-items:center;width:100%;min-height:64px;text-align:left;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.06)}
+.cat{place-items:center start}.cat>span:nth-child(2){justify-self:stretch;text-align:left}.cat .cv,.cat .kb{justify-self:end}
+.cat:active{background:rgba(255,255,255,.12)}.cat b{display:block;font-size:16px}.cat small{display:block;color:var(--mute);font-size:13px}
+.ci{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.1)}.ci.y{background:var(--yt);color:#fff}
+.cat .cv{color:var(--mute);font-size:20px}
+.kb{font-style:normal;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(61,220,132,.18);color:#3ddc84;white-space:nowrap}.kb.ko{background:rgba(255,45,61,.18);color:#ff6b78}
 .gcard b{display:block}.gcard small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
 .gi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#0b0a0f;font:800 20px var(--d)}
 .kst{display:flex;flex-direction:column;gap:2px;margin:8px 0 0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06);border-left:3px solid var(--mute)}
@@ -854,7 +861,7 @@ $('optBox').addEventListener('click',async e=>{const b=e.target.closest('[data-o
   else if(o==='rm'){const pl=pls.find(x=>x.id===p);pl.ids=pl.ids.filter(x=>x!==id);await put('p',pl);sheet('opt',false);renderLib()}
   else if(o==='ren'){const pl=pls.find(x=>x.id===p),v=$('rnN').value.trim();if(v){pl.name=v;await put('p',pl)}sheet('opt',false);renderLib()}
   else if(o==='setbuy'){settings('',"buy")}
-  else if(o==='guide'){guide()}else if(o==='guidekey'){guide('g-cle')}else if(o==='set'){settings()}else if(o==='pastekey'){settings('','key')}else if(o==='org'){orgTabs()}
+  else if(o==='cat'){setPage(b.dataset.c)}else if(o==='guide'){guide()}else if(o==='guidekey'){guide('g-cle')}else if(o==='set'){settings()}else if(o==='pastekey'){settings('','key')}else if(o==='org'){orgTabs()}
   else if(o==='tup'||o==='tdn'){const ks=tabsAll().map(x=>x[0]),i=ks.indexOf(b.dataset.k),j=i+(o==='tup'?-1:1);if(j>=0&&j<ks.length){[ks[i],ks[j]]=[ks[j],ks[i]];LS.set('tabord_'+mode,ks)}orgTabs();renderLib()}
   else if(o==='tvis'){let h=tabHidden();const k=b.dataset.k;h=h.includes(k)?h.filter(x=>x!==k):[...h,k];if(tabsAll().every(x=>h.includes(x[0])))return toast('Garde au moins un onglet');LS.set('tabhide_'+mode,h);orgTabs();renderLib()}
   else if(o==='treset'){LS.set('tabord_'+mode,[]);LS.set('tabhide_'+mode,[]);orgTabs();renderLib();toast('Ordre d\'origine')}
@@ -872,34 +879,39 @@ $('optBox').addEventListener('click',async e=>{const b=e.target.closest('[data-o
 async function checkKey(k){if(!k)return'none';try{const u=new URL('https://www.googleapis.com/youtube/v3/videos');u.searchParams.set('part','id');u.searchParams.set('id','dQw4w9WgXcQ');u.searchParams.set('key',k);const r=await fetch(u);const j=await r.json();if(r.ok)return'ok';const m=(j.error&&j.error.message)||'';return /quota/i.test(m)?'quota':/not been used|disabled/i.test(m)?'off':/referer|referrer|blocked/i.test(m)?'ref':'bad'}catch(e){return'net'}}
 const KEYMSG={none:['Pas encore de clé','La recherche YouTube par mots-clés est désactivée. Les liens collés marchent quand même.'],ok:['Clé active ✓','La recherche YouTube marche.'],quota:['Quota du jour atteint','Environ 100 recherches par jour. Ça repart vers 9 h (heure de Paris).'],off:['API pas activée','Dans Google Cloud, active « YouTube Data API v3 » (étape 3 du guide).'],ref:['Clé bloquée pour ce site','Dans les restrictions de la clé, ajoute https://dihe91.github.io/* (étape 6 du guide).'],bad:['Clé refusée','Vérifie que tu as collé la clé entière (elle commence par AIza).'],net:['Pas de connexion','Impossible de vérifier la clé sans internet.'],wait:['Vérification…','']};
 function keyStatus(st){const[a,b]=KEYMSG[st]||KEYMSG.bad;const e=$('kSt');if(!e)return;e.className='kst '+(st==='ok'?'ok':st==='wait'?'':'ko');e.innerHTML=`<b>${a}</b>${b?`<small>${b}</small>`:''}`}
-function settings(msg,open){opt(`<h3>Réglages</h3>${msg?`<p class="hl">${esc(msg)}</p>`:''}
+const SETC={yt:['YouTube','Clé de recherche, pubs, écran verrouillé','yt'],play:['Lecture','Transitions mixées, mode voiture','next'],lib:['Bibliothèque','Onglets, historique des écoutes','list'],adv:['Avancé','Bouton personnalisé','pen']};
+function settings(msg,open){if(open==='key')return setPage('yt','key');if(open==='buy')return setPage('adv');
+  opt(`<h3>Réglages</h3>${msg?`<p class="hl">${esc(msg)}</p>`:''}
   <button class="gcard" data-o="guide"><span class="gi">?</span><span><b>Guide de démarrage</b><small>Comment marche Musichi, et comment obtenir ta clé YouTube pas à pas</small></span><span>›</span></button>
-  <h4 class="sh">YouTube</h4>
-  <div class="kst" id="kSt"></div>
-  <label class="lb" for="kIn">Clé API YouTube</label>
-  <form class="newpl" id="kf"><input class="fld" id="kIn" value="${esc(key)}" placeholder="Colle ta clé ici (AIza…)" autocomplete="off" spellcheck="false" aria-label="Clé API YouTube"><button class="okb">OK</button></form>
-  <button class="lnk" data-o="guidekey">Je n'ai pas de clé : comment l'obtenir ›</button>
-  <label class="chk"><input type="checkbox" id="adm" ${adMuteOn()?'checked':''}><span>Couper le son des pubs<small>et jouer une musique d'attente à la place</small></span></label>
-  <details><summary>Écouter YouTube écran verrouillé</summary><p>L'iPhone met YouTube en pause au verrouillage. 1. Ouvre Musichi dans Safari et lance un titre. 2. Mets en pause depuis le Centre de contrôle. 3. Verrouille, rallume sans déverrouiller, appuie sur lecture. Tes fichiers, eux, continuent normalement.</p></details>
-  <h4 class="sh">Lecture</h4>
-  <label class="chk"><input type="checkbox" id="mixC" ${mixOn?'checked':''}><span>Transitions mixées<small>tes fichiers s'enchaînent en douceur, sans blanc</small></span></label>
-  <button class="oi" data-o="car">${IC.car} Mode voiture<small class="r">gros boutons, écran allumé</small></button>
-  <h4 class="sh">Bibliothèque</h4>
-  <button class="oi" data-o="org">${IC.list} Organiser les onglets<small class="r">${mode==='yt'?'mode YouTube':'mode hors ligne'}</small></button>
-  <button class="oi red" data-o="wipe">${IC.trash} Effacer l'historique des écoutes</button>
-  <details id="adv" ${open==='buy'?'open':''}><summary>Avancé</summary>
-  <label class="lb" for="cbN">Bouton personnalisé (titres YouTube)</label>
-  <form id="cf" style="display:grid;gap:8px"><input class="fld" id="cbN" value="${esc(LS.get('cbtnName','Acheter'))}" placeholder="Nom du bouton" maxlength="20" aria-label="Nom du bouton"><input class="fld" id="cbU" value="${esc(LS.get('cbtnUrl',''))}" placeholder="https://music.apple.com/fr/search?term={titre}" autocomplete="off" spellcheck="false" inputmode="url" aria-label="Lien du bouton"><button class="okb">Enregistrer</button></form>
-  <p>{titre} et {artiste} sont remplacés par ceux du morceau. Laisse vide pour cacher le bouton.</p></details>
+  <div class="cats">${Object.entries(SETC).map(([k,[t,d,ic]])=>`<button class="cat" data-o="cat" data-c="${k}"><span class="ci${k==='yt'?' y':''}">${IC[ic]}</span><span><b>${t}</b><small>${d}</small></span>${k==='yt'?`<em class="kb ${key?'':'ko'}" id="kBadge">${key?'Clé ajoutée':'Pas de clé'}</em>`:''}<span class="cv">›</span></button>`).join('')}</div>
   <p class="ver">Musichi · tes fichiers restent sur ce téléphone, ta clé aussi.</p>`);
-  keyStatus(key?'wait':'none');if(key)checkKey(key).then(keyStatus);
-  if(open==='key')setTimeout(()=>{$('kIn').focus()},350);if(open==='buy')setTimeout(()=>$('adv').scrollIntoView({block:'center',behavior:'smooth'}),350);
-  $('kf').onsubmit=async e=>{e.preventDefault();const v=$('kIn').value.trim().replace(/\s+/g,'');$('kIn').value=v;key=v;LS.set('key',key);$('kIn').blur();
-    if(!v){keyStatus('none');toast('Clé supprimée');renderLib();return}keyStatus('wait');const st=await checkKey(v);keyStatus(st);toast(st==='ok'?'Clé enregistrée et active':'Clé enregistrée, voir le message');
-    const q=$('q').value.trim();if(st==='ok'&&q&&!parseLink(q)&&mode==='yt')ytSearch(q);renderLib()};
-  $('cf').onsubmit=e=>{e.preventDefault();const n=$('cbN').value.trim()||'Acheter',u=$('cbU').value.trim();if(u&&!/^https?:\/\//i.test(u))return toast('Le lien doit commencer par https://');LS.set('cbtnName',n);LS.set('cbtnUrl',u);favUI();toast(u?'Bouton enregistré':'Bouton masqué')};
-  $('adm').onchange=e=>{LS.set('admute',e.target.checked);if(!e.target.checked&&adOn)adEnd()};
-  $('mixC').onchange=e=>{mixOn=e.target.checked;LS.set('mix',mixOn);mixUI()}}
+  if(key)checkKey(key).then(st=>{const e=$('kBadge');if(!e)return;e.textContent=st==='ok'?'Clé active ✓':st==='net'?'Clé ajoutée':KEYMSG[st][0];e.className='kb '+(st==='ok'||st==='net'?'':'ko')})}
+function setPage(c,open){const head=`<button class="lnk back" data-o="set">‹ Réglages</button><h3>${SETC[c][0]}</h3>`;
+  if(c==='yt'){opt(head+`<div class="kst" id="kSt"></div>
+    <label class="lb" for="kIn">Clé API YouTube</label>
+    <form class="newpl" id="kf"><input class="fld" id="kIn" value="${esc(key)}" placeholder="Colle ta clé ici (AIza…)" autocomplete="off" spellcheck="false" aria-label="Clé API YouTube"><button class="okb">OK</button></form>
+    <button class="lnk" data-o="guidekey">Je n'ai pas de clé : comment l'obtenir ›</button>
+    <h4 class="sh">Pubs</h4>
+    <label class="chk"><input type="checkbox" id="adm" ${adMuteOn()?'checked':''}><span>Couper le son des pubs<small>et jouer une musique d'attente à la place</small></span></label>
+    <h4 class="sh">Écran verrouillé</h4>
+    <p>L'iPhone met YouTube en pause au verrouillage. 1. Ouvre Musichi dans Safari et lance un titre. 2. Mets en pause depuis le Centre de contrôle. 3. Verrouille, rallume sans déverrouiller, appuie sur lecture. Tes fichiers, eux, continuent normalement.</p>`);
+    keyStatus(key?'wait':'none');if(key)checkKey(key).then(keyStatus);if(open==='key')setTimeout(()=>$('kIn').focus(),350);
+    $('kf').onsubmit=async e=>{e.preventDefault();const v=$('kIn').value.trim().replace(/\s+/g,'');$('kIn').value=v;key=v;LS.set('key',key);$('kIn').blur();
+      if(!v){keyStatus('none');toast('Clé supprimée');renderLib();return}keyStatus('wait');const st=await checkKey(v);keyStatus(st);toast(st==='ok'?'Clé enregistrée et active':'Clé enregistrée, voir le message');
+      const q=$('q').value.trim();if(st==='ok'&&q&&!parseLink(q)&&mode==='yt')ytSearch(q);renderLib()};
+    $('adm').onchange=e=>{LS.set('admute',e.target.checked);if(!e.target.checked&&adOn)adEnd()}}
+  else if(c==='play'){opt(head+`<label class="chk"><input type="checkbox" id="mixC" ${mixOn?'checked':''}><span>Transitions mixées<small>tes fichiers s'enchaînent en douceur, sans blanc entre deux morceaux</small></span></label>
+    <h4 class="sh">En voiture</h4>
+    <button class="oi" data-o="car">${IC.car} Mode voiture<small class="r">gros boutons, écran allumé</small></button>`);
+    $('mixC').onchange=e=>{mixOn=e.target.checked;LS.set('mix',mixOn);mixUI()}}
+  else if(c==='lib'){opt(head+`<button class="oi" data-o="org">${IC.list} Organiser les onglets<small class="r">${mode==='yt'?'mode YouTube':'mode hors ligne'}</small></button>
+    <p>Change l'ordre des onglets ou masque ceux qui ne te servent pas. Chaque mode garde son propre rangement.</p>
+    <h4 class="sh">Historique</h4>
+    <button class="oi red" data-o="wipe">${IC.trash} Effacer l'historique des écoutes</button>`)}
+  else if(c==='adv'){opt(head+`<label class="lb" for="cbN">Bouton personnalisé (titres YouTube)</label>
+    <form id="cf" style="display:grid;gap:8px"><input class="fld" id="cbN" value="${esc(LS.get('cbtnName','Acheter'))}" placeholder="Nom du bouton" maxlength="20" aria-label="Nom du bouton"><input class="fld" id="cbU" value="${esc(LS.get('cbtnUrl',''))}" placeholder="https://music.apple.com/fr/search?term={titre}" autocomplete="off" spellcheck="false" inputmode="url" aria-label="Lien du bouton"><button class="okb">Enregistrer</button></form>
+    <p>{titre} et {artiste} sont remplacés par ceux du morceau. Laisse vide pour cacher le bouton.</p>`);
+    $('cf').onsubmit=e=>{e.preventDefault();const n=$('cbN').value.trim()||'Acheter',u=$('cbU').value.trim();if(u&&!/^https?:\/\//i.test(u))return toast('Le lien doit commencer par https://');LS.set('cbtnName',n);LS.set('cbtnUrl',u);favUI();toast(u?'Bouton enregistré':'Bouton masqué')}}}
 // ---------- guide pour débuter ----------
 function guide(at){const st=(n,t,b)=>`<li><span class="gn">${n}</span><div><b>${t}</b>${b?`<p>${b}</p>`:''}</div></li>`;
   opt(`<button class="lnk back" data-o="set">‹ Réglages</button><h3>Guide de démarrage</h3>
