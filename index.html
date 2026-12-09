@@ -82,8 +82,10 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 
 <style>
 #stage{position:relative;display:grid;place-items:center;min-height:0}
-.cardWrap{position:relative;width:min(100%,calc(100dvh - 440px),460px);aspect-ratio:1;perspective:1000px}
-.card{position:absolute;inset:0;border-radius:26px;background:#222 center/cover;box-shadow:0 30px 60px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08);touch-action:none;transition:transform .45s cubic-bezier(.2,.9,.2,1),opacity .3s;will-change:transform;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:9%}
+.cardWrap{position:relative;width:min(78vw,calc(100dvh - 440px),440px);aspect-ratio:1;touch-action:none}
+@media(max-width:639px){#stage{overflow:hidden;margin-inline:calc(-1*max(18px,env(safe-area-inset-left)));padding-block:10px 26px;margin-block:-10px -26px}}
+.card.side{cursor:pointer}.card.side .hint,.card.side .src{display:none}
+.card{position:absolute;inset:0;border-radius:26px;background:#222 center/cover;box-shadow:0 30px 60px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08);touch-action:none;will-change:transform,opacity;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:9%}
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(140deg,rgba(255,255,255,.22),transparent 38%);pointer-events:none}
 .card.drag{transition:none}
 .card b{font:800 clamp(22px,7vw,36px)/1.02 var(--d);letter-spacing:-.03em;text-shadow:0 2px 20px rgba(0,0,0,.3);overflow-wrap:anywhere}
@@ -93,13 +95,13 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .card .hint{position:absolute;top:50%;width:54px;height:54px;margin-top:-27px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .15s}
 .card .hint.l{left:14px}.card .hint.r{right:14px}
 .card .src{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 8px;border-radius:14px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:600 12.5px/1 -apple-system,system-ui,sans-serif;opacity:1;margin:0}
-.heartPop{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px;pointer-events:none;color:#fff;opacity:0;filter:drop-shadow(0 6px 20px rgba(0,0,0,.4))}
+.heartPop{position:absolute;z-index:20;left:50%;top:50%;width:110px;height:110px;margin:-55px;pointer-events:none;color:#fff;opacity:0;filter:drop-shadow(0 6px 20px rgba(0,0,0,.4))}
 .heartPop.go{animation:hp .8s cubic-bezier(.2,.9,.2,1)}
 @keyframes hp{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1.1)}60%{opacity:1;transform:scale(.95)}100%{opacity:0;transform:scale(1.25)}}
 .flow{display:none}
 </style>
   <section id="stage">
-    <div class="cardWrap" id="cardWrap"><div class="card" id="card"></div><svg class="heartPop" id="hpop" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg></div>
+    <div class="cardWrap" id="cardWrap"><div class="card side"></div><div class="card" id="card"></div><div class="card side"></div><svg class="heartPop" id="hpop" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg></div>
     <div class="flow" id="flow"></div>
   </section>
 
@@ -528,8 +530,8 @@ function times(){const t=cur();if(isY(t)&&adOn){$('tc').textContent='Pub';$('td'
 L('timeupdate',()=>{mixCheck();if(env&&au.duration-env.length*STEP>2&&au.currentTime>=env.length*STEP+.4)onEnd();times();if(au.paused)drawWave()});
 L('loadedmetadata',()=>{peaks=null;drawWave()});
 setInterval(()=>{if(!isY(cur()))return;times();if(paused())drawWave()},400);
-function setShuf(v){shuffle=v;LS.set('shuf',v);$('bShuf').setAttribute('aria-pressed',v);if(v&&queue.length){const c=queue[qi];queue=[c,...queue.filter(x=>x!==c).sort(()=>Math.random()-.5)];qi=0}carUpd()}
-function setRep(v){repeat=v;LS.set('rep2',v);$('bRep').setAttribute('aria-pressed',v>0);$('rep1').textContent=v===2?'1':'';$('bRep').setAttribute('aria-label',['Répéter : non','Répéter : tout','Répéter : ce morceau'][v])}
+function setShuf(v){shuffle=v;LS.set('shuf',v);$('bShuf').setAttribute('aria-pressed',v);if(v&&queue.length){const c=queue[qi];queue=[c,...queue.filter(x=>x!==c).sort(()=>Math.random()-.5)];qi=0}carUpd();try{paintDeck()}catch(e){}}
+function setRep(v){repeat=v;if(typeof paintDeck==='function')try{paintDeck()}catch(e){};LS.set('rep2',v);$('bRep').setAttribute('aria-pressed',v>0);$('rep1').textContent=v===2?'1':'';$('bRep').setAttribute('aria-label',['Répéter : non','Répéter : tout','Répéter : ce morceau'][v])}
 $('bPlay').onclick=toggle;$('bPrev').onclick=()=>step(-1);$('bNext').onclick=()=>step(1);
 $('bShuf').onclick=()=>{setShuf(!shuffle);toast(shuffle?'Lecture aléatoire':'Aléatoire désactivé')};
 $('bRep').onclick=()=>{setRep((repeat+1)%3);toast(['Répétition désactivée','Répéter la liste','Répéter ce morceau'][repeat])};
@@ -574,24 +576,40 @@ addEventListener('pageshow',resumeIfNeeded);addEventListener('focus',resumeIfNee
 // ---------- carte (écran fermé) ----------
 const srcTag=t=>isY(t)?`<span class="src"><span class="yb" style="position:relative;display:inline-block;width:15px;height:11px;border-radius:3px;background:var(--yt)"></span>YouTube</span>`:'';
 function cardHTML(t){return t?`<b>${esc(t.title)}</b><span>${esc(t.artist)}</span>${srcTag(t)}<div class="hint l"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12L3 12zM21 6v12l-8-6z"/></svg></div><div class="hint r"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13 6v12l8-6zM3 6v12l8-6z"/></svg></div>`:''}
-function renderNow(dir=0,textOnly){const t=cur(),c=$('card');
+// ---------- deck : pochette précédente / en cours / suivante (comme Ytb) ----------
+const deck=[...document.querySelectorAll('#cardWrap .card')],EASE='cubic-bezier(.22,.9,.24,1)';let ddx=0;
+const prevId=()=>qi>0?queue[qi-1]:repeat===1&&queue.length>1?queue[queue.length-1]:null;
+const nextId=()=>qi>=0&&qi<queue.length-1?queue[qi+1]:repeat===1&&queue.length>1?queue[0]:null;
+const OFF=()=>($('cardWrap').offsetWidth||300)*.8;
+function paintDeck(){const ids=[prevId(),queue[qi],nextId()];deck.forEach((c,i)=>{const t=i===1?cur():getT(ids[i]),k=t?t.id+'|'+t.title+'|'+(i===1&&cover(t)?1:0):'';
+  c.style.visibility=i===1||t?'':'hidden';if(c._k===k)return;c._k=k;c.className='card'+(t&&cover(t)?' img':'')+(i===1?'':' side');c.style.background=t?bgOf(t):'rgba(255,255,255,.06)';c.innerHTML=cardHTML(t)})}
+function place(ms){const W=OFF();deck.forEach((c,i)=>{const x=(i-1)*W+ddx,p=Math.min(1,Math.abs(x)/W);
+  c.style.transition=ms?`transform ${ms}ms ${EASE},opacity ${ms}ms ${EASE}`:'none';c.style.transform=`translate3d(${x}px,0,0) scale(${1-.16*p})`;c.style.opacity=String(1-.45*p);c.style.zIndex=String(10-Math.round(p*5))})}
+function slideText(dir){for(const e of[$('tT'),$('tA')]){try{e.getAnimations().forEach(a=>a.cancel());e.animate([{opacity:0,transform:`translateX(${dir*30}px)`},{opacity:1,transform:'none'}],{duration:360,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(x){}}}
+function renderNow(dir=0,textOnly){const t=cur();
   $('tT').textContent=t?t.title:'Rien en lecture';$('tA').textContent=t?t.artist+(t.album?' · '+t.album:isY(t)?' · YouTube':''):'Ajoute tes fichiers ou cherche sur YouTube';favUI();carUpd();
-  if(textOnly)return;
+  if(textOnly){paintDeck();return}
   const m=$('mini');m.style.background=t?bgOf(t):'rgba(255,255,255,.06)';m.innerHTML=t&&!cover(t)?`<b>${esc(t.title)}</b>`:'';
-  const set=()=>{c.className='card'+(t&&cover(t)?' img':'');c.style.background=t?bgOf(t):'rgba(255,255,255,.06)';c.innerHTML=cardHTML(t)};
-  if(dir&&!wide.matches){c.style.opacity='0';c.style.transform=`translateX(${dir*-60}%) rotate(${dir*-8}deg) scale(.9)`;
-    setTimeout(()=>{set();c.classList.add('drag');c.style.transform=`translateX(${dir*60}%) rotate(${dir*8}deg) scale(.9)`;void c.offsetWidth;c.classList.remove('drag');c.style.opacity='1';c.style.transform=''},180)}
-  else{set();c.style.opacity='1';c.style.transform=''}
+  deck.forEach(c=>c.querySelectorAll('.hint').forEach(h=>h.style.opacity=0));
+  if(dir&&!wide.matches){ddx+=dir*OFF();paintDeck();place(0);void $('cardWrap').offsetWidth;ddx=0;place(420);slideText(dir)}
+  else{ddx=0;paintDeck();place(0)}
   peaks=null;drawWave()}
-{const c=$('card');let x0=null,y0,dx=0,dy=0,t0,taps=0,tapT;
- c.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;dx=dy=0;t0=Date.now();c.setPointerCapture(e.pointerId);c.classList.add('drag')});
- c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;dy=e.clientY-y0;const w=c.offsetWidth;c.style.transform=`translateX(${dx}px) rotate(${dx/w*10}deg) rotateY(${dx/w*-12}deg)`;
-   c.querySelector('.hint.l')?.style.setProperty('opacity',Math.max(0,Math.min(1,dx/90)));c.querySelector('.hint.r')?.style.setProperty('opacity',Math.max(0,Math.min(1,-dx/90)))});
- const end=()=>{if(x0===null)return;x0=null;c.classList.remove('drag');const w=c.offsetWidth;
-   if(Math.abs(dx)>w*.28&&cur()){const d=dx<0?1:-1;c.style.transform=`translateX(${dx<0?-130:130}%) rotate(${dx<0?-18:18}deg)`;c.style.opacity='0';setTimeout(()=>step(d),200);return}
-   c.style.transform='';c.querySelectorAll('.hint').forEach(h=>h.style.opacity=0);
-   if(Math.abs(dx)<8&&Math.abs(dy)<8&&Date.now()-t0<300){taps++;clearTimeout(tapT);tapT=setTimeout(()=>{if(taps>=2){const t=cur();if(t){if(!t.fav)setFav(t,true);popHeart()}}else toggle();taps=0},240)}};
- c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);}
+// glisser : la carte suit le doigt ; gauche = suivant, droite = précédent ; toucher une pochette de côté y va
+function goTrack(dir){if(!queue.length)return;qi=dir>0?(qi<queue.length-1?qi+1:0):(qi>0?qi-1:queue.length-1);load(true,dir)}
+{const z=$('cardWrap');let x0=null,y0=0,dx=0,dy=0,t0=0,lock=null,lt=0,lx=0,v=0,taps=0,tapT,dside=null;
+ z.addEventListener('pointerdown',e=>{if(e.button)return;dside=e.target.closest('.card.side');x0=lx=e.clientX;y0=e.clientY;dx=dy=0;v=0;t0=lt=e.timeStamp;lock=null;try{z.setPointerCapture(e.pointerId)}catch(x){}});
+ z.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;dy=e.clientY-y0;
+   if(lock===null&&(Math.abs(dx)>8||Math.abs(dy)>8))lock=Math.abs(dx)>Math.abs(dy)?'x':'y';if(lock!=='x'||!cur())return;
+   const dt=e.timeStamp-lt;if(dt>0)v=(e.clientX-lx)/dt;lt=e.timeStamp;lx=e.clientX;
+   const has=dx<0?nextId():prevId();ddx=has?dx:dx*.25;place(0);
+   const c=deck[1];c.querySelector('.hint.l')?.style.setProperty('opacity',has?Math.max(0,Math.min(1,dx/90)):0);c.querySelector('.hint.r')?.style.setProperty('opacity',has?Math.max(0,Math.min(1,-dx/90)):0)});
+ const end=e=>{if(x0===null)return;x0=null;deck[1].querySelectorAll('.hint').forEach(h=>h.style.opacity=0);
+   if(lock==='x'&&cur()){const W=OFF(),dir=dx<0?1:-1,has=dir>0?nextId():prevId();
+     if(has&&(Math.abs(dx)>W*.28||(Math.abs(v)>.45&&Math.abs(dx)>24)))goTrack(dir);else{ddx=0;place(420)}return}
+   if(lock===null&&e.type==='pointerup'&&e.timeStamp-t0<350){const side=dside;
+     if(side){goTrack(side===deck[0]?-1:1);return}
+     taps++;clearTimeout(tapT);tapT=setTimeout(()=>{if(taps>=2){const t=cur();if(t){if(!t.fav)setFav(t,true);popHeart()}}else toggle();taps=0},240)}};
+ z.addEventListener('pointerup',end);z.addEventListener('pointercancel',end);}
 
 // ---------- forme d'onde ----------
 let peaks=null;
@@ -646,7 +664,7 @@ $('bHelloYt').onclick=()=>{hideHello();sheet('lib',true);setTimeout(()=>$('q').f
  const H=()=>pn.offsetHeight||innerHeight;
  const follow=y=>{pn.style.transition='none';sc.style.transition='none';lib.classList.add('open');pn.style.transform=`translateY(${Math.max(0,y)}px)`;sc.style.opacity=Math.max(0,1-y/H())};
  const settle=open=>{pn.style.transition='';sc.style.transition='';pn.style.transform='';sc.style.opacity='';sheet('lib',open)};
- $('app').addEventListener('pointerdown',e=>{if(e.target.closest('.card,.wave,.flow,.hd')||lib.classList.contains('open'))return;st={y:e.clientY,x:e.clientX,t:Date.now(),on:false};});
+ $('app').addEventListener('pointerdown',e=>{if(e.target.closest('.cardWrap,.wave,.flow,.hd')||lib.classList.contains('open'))return;st={y:e.clientY,x:e.clientX,t:Date.now(),on:false};});
  $('app').addEventListener('pointermove',e=>{if(!st)return;const dy=st.y-e.clientY,dx=Math.abs(e.clientX-st.x);
    if(!st.on){if(dy>14&&dy>dx*1.3){st.on=true;try{$('app').setPointerCapture(e.pointerId)}catch(_){}renderLib()}else if(dx>20||dy<-20){st=null}return}
    follow(H()-dy)});
@@ -673,7 +691,7 @@ const match=(t,q)=>(t.title+' '+t.artist+' '+(t.album||'')).toLowerCase().includ
 function rowHTML(t,k){const c=queue[qi]===t.id,y=isY(t);return `<button class="row${c?' cur':''}" data-k="${k}"><span class="th" style="background:${bgOf(t)}">${y?'<i class="yb"></i>':''}${c?'<span class="eq"><i></i><i></i><i></i></span>':''}</span><span><b>${t.fav?'<span style="display:inline;color:var(--ac)">♥ </span>':''}${esc(t.title)}</b><span>${esc(t.artist)}${t.album?' · '+esc(t.album):''}${y&&t.dur?' · '+fmt(t.dur):''}</span></span><span class="mo" data-mo="${esc(t.id)}" role="button" aria-label="Options">${IC.dots}</span></button>`}
 let shown=[],resShown=[];
 function tabCount(k){if(k==='new')return'';const n=listFor(k).length;return n?`<span class="n">${n}</span>`:''}
-function renderLib(){$('pkN').textContent=tracks.length?'· '+tracks.length+(tracks.length>1?' titres':' titre'):'';if(!$('lib').classList.contains('open'))return;
+function renderLib(){paintDeck();$('pkN').textContent=tracks.length?'· '+tracks.length+(tracks.length>1?' titres':' titre'):'';if(!$('lib').classList.contains('open'))return;
   $('tabs').innerHTML=[...BASE,...pls.map(p=>['p:'+p.id,p.name]),['new','+ Playlist']].map(([k,n])=>`<button class="tab" data-tab="${esc(k)}" aria-selected="${tab===k}">${esc(n)}${['fav','loc','yt','q'].includes(k)||k.startsWith('p:')?tabCount(k):''}</button>`).join('');
   $('bMix').hidden=tab==='yt'||tab==='q';
   const q=$('q').value.trim(),ql=q.toLowerCase(),Ls=$('lst');shown=[];let h='';
@@ -795,7 +813,7 @@ $('carFav').onclick=()=>{const t=cur();if(t)setFav(t,!t.fav)};$('carShuf').oncli
 
 document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key===' '){e.preventDefault();toggle()}else if(e.key==='ArrowRight'&&!e.target.closest('#waveBox'))step(1);else if(e.key==='ArrowLeft'&&!e.target.closest('#waveBox'))step(-1);else if(e.key==='Escape'){sheet('lib',false);sheet('opt',false)}});
 wide.addEventListener('change',()=>{renderNow();if(wide.matches)renderFlow(true);peaks=null;setTimeout(drawWave,50)});
-addEventListener('resize',()=>{peaks=null;drawWave();if(wide.matches)tilt()});
+addEventListener('resize',()=>{place(0);peaks=null;drawWave();if(wide.matches)tilt()});
 
 // ---------- reprise des données de MusichiYtb2 (même site github.io) ----------
 async function migrate(){if(LS.get('mig',false))return;const o=k=>{try{const v=localStorage.getItem('musichi.'+k);return v==null?null:JSON.parse(v)}catch(e){return null}};
