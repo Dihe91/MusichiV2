@@ -111,6 +111,8 @@ musichiIntro(false);
 .peek .chev{color:var(--ac);animation:nudge 2.4s ease-in-out infinite}
 .peek small{color:var(--mute);font-size:12.5px;text-align:center}
 @media(max-width:639px){.peek{padding:5px 20px calc(8px + env(safe-area-inset-bottom));gap:2px}.peek .pg{margin-bottom:2px}.peek small{display:none}}
+.carq{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(max(6px,env(safe-area-inset-bottom)) + 4px);z-index:5;width:48px;height:48px;border-radius:50%;color:var(--mute);background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:transform .15s,color .2s}
+.carq:active{transform:scale(.88);color:var(--ink)}
 @keyframes nudge{0%,60%,100%{transform:none}72%{transform:translateY(-5px)}84%{transform:translateY(0)}92%{transform:translateY(-2px)}}
 #app{touch-action:none}.flow{touch-action:pan-x}
 </style>
@@ -200,6 +202,7 @@ musichiIntro(false);
     </div>
     <button class="peek" id="bLib" aria-label="Ouvrir la bibliothèque"><span class="pg"></span><span class="pk"><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg><b>Bibliothèque</b><span id="pkN"></span></span><small id="pkS">Glisse vers le haut · tes fichiers, tes favoris</small></button>
   </section>
+  <button class="carq" id="bCarQ" aria-label="Mode voiture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17v2M19 17v2M3 13l2-6a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg></button>
 </main>
 
 <style>
@@ -1058,6 +1061,7 @@ const clock=()=>{const d=new Date();$('carClock').textContent=String(d.getHours(
 function carMode(on){$('car').hidden=!on;LS.set('car',on);if(on){clock();carUpd();wake(true)}else if(paused())wake(false)}
 setInterval(()=>{if($('car').hidden)return;clock();const d=dur();$('carPg').style.width=(d&&!adOn?ct()/d*100:0)+'%';carUpd()},1000);
 $('carX').onclick=()=>carMode(false);
+$('bCarQ').onclick=()=>carMode(true);
 $('carPP').onclick=toggle;$('carPrev').onclick=()=>step(-1);$('carNext').onclick=()=>step(1);
 $('carFav').onclick=()=>{const t=cur();if(t)setFav(t,!t.fav)};$('carShuf').onclick=()=>setShuf(!shuffle);
 {const z=$('cinfo');let x0=null;z.addEventListener('pointerdown',e=>{x0=e.clientX});z.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>60)step(dx<0?1:-1)})}
