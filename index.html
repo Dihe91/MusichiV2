@@ -44,7 +44,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 @keyframes ipulse{50%{opacity:.35}}
 </style>
 <script>
-// intro de lancement : animation Blender + « ta-dum ». iOS n'autorise le son qu'après un toucher : si l'app ne peut pas jouer le son seule, elle affiche « Touche pour entrer ».
+// intro de lancement : animation Blender + « ta-dum ». Elle se lance toujours seule. Si le téléphone refuse le son sans toucher (iPhone), elle démarre en silence et un toucher pendant l'intro active le son.
 window.musichiIntro=function(manual){
   let mode='son';try{const x=localStorage.getItem('musichi2.intro');if(x)mode=JSON.parse(x)}catch(e){}
   if(!manual&&mode==='off')return;
@@ -55,9 +55,9 @@ window.musichiIntro=function(manual){
   const sound=mode==='son'||manual;
   const play=withSound=>{V.muted=!withSound;return V.play()};
   const start=()=>{if(manual){play(true).catch(()=>play(false).catch(()=>hide()));return}
-    play(sound).catch(()=>{if(sound){waiting=true;T.hidden=false;V.muted=true;I.classList.add('wait')}else hide()})};
+    play(sound).catch(()=>{play(false).catch(()=>hide());if(sound)waiting=true})};
   I.addEventListener('click',e=>{if(e.target.closest('.skip'))return hide(true);
-    if(waiting){waiting=false;T.hidden=true;I.classList.remove('wait');V.currentTime=0;play(true).catch(()=>play(false).catch(()=>hide()));return}
+    if(waiting){waiting=false;V.muted=false;if(V.paused)V.play().catch(()=>{});return}
     if(!V.paused&&V.currentTime>.4)hide(true)});
   V.addEventListener('ended',()=>hide());V.addEventListener('error',()=>hide(true));
   setTimeout(()=>{if(!waiting&&V.paused&&!done)hide(true)},5000);
@@ -973,7 +973,7 @@ function setPage(c,open){const head=`<button class="lnk back" data-o="set">‹ R
   else if(c==='play'){opt(head+`<label class="chk"><input type="checkbox" id="mixC" ${mixOn?'checked':''}><span>Transitions mixées<small>tes fichiers s'enchaînent en douceur, sans blanc entre deux morceaux</small></span></label>
     <h4 class="sh">Intro au lancement</h4>
     <div class="seg3">${[['son','Avec son'],['muet','Sans son'],['off','Désactivée']].map(([k,n])=>`<button data-o="intro" data-v="${k}" aria-pressed="${LS.get('intro','son')===k}">${n}</button>`).join('')}</div>
-    <p>Avec son : sur iPhone, il faut toucher l'écran une fois pour entendre le « ta-dum ».</p>
+    <p>L'intro se lance toute seule. Sur iPhone, le son n'est permis qu'après un toucher : touche l'écran pendant l'intro pour entendre le « ta-dum ».</p>
     <button class="oi" data-o="introplay">${IC.yt} Revoir l'intro</button>
     <h4 class="sh">En voiture</h4>
     <button class="oi" data-o="car">${IC.car} Mode voiture<small class="r">gros boutons, écran allumé</small></button>`);
