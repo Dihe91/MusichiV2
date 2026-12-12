@@ -102,7 +102,9 @@ musichiIntro(false);
 .adb[hidden]{display:none!important}
 .adb i{width:7px;height:7px;border-radius:50%;background:var(--yt);animation:blink 1s ease-in-out infinite alternate}
 @keyframes blink{to{opacity:.3}}
-.peek{display:flex!important;flex-direction:column;align-items:center;gap:4px;margin:6px calc(-1*max(18px,env(safe-area-inset-right))) calc(-1*max(14px,env(safe-area-inset-bottom))) calc(-1*max(18px,env(safe-area-inset-left)));padding:8px 20px calc(12px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:rgba(18,16,24,.62);-webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8);box-shadow:0 -1px 0 rgba(255,255,255,.14),0 -20px 40px -20px rgba(0,0,0,.5);color:var(--ink);transition:transform .2s}
+.pkw{position:relative;display:flex;align-items:center;margin:6px calc(-1*max(18px,env(safe-area-inset-right))) calc(-1*max(14px,env(safe-area-inset-bottom))) calc(-1*max(18px,env(safe-area-inset-left)));border-radius:28px 28px 0 0;background:rgba(18,16,24,.62);-webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8);box-shadow:0 -1px 0 rgba(255,255,255,.14),0 -20px 40px -20px rgba(0,0,0,.5)}
+.pkw::before{content:"";flex:none;width:calc(42px + max(12px,env(safe-area-inset-left)))}
+.peek{display:flex!important;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:0;padding:8px 6px calc(12px + env(safe-area-inset-bottom));color:var(--ink);transition:transform .2s}
 .peek:active{transform:translateY(-4px)}
 .peek .pg{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.3);margin-bottom:4px}
 .peek .pk{display:flex;align-items:center;gap:8px;font-size:16px}
@@ -110,8 +112,8 @@ musichiIntro(false);
 .peek .pk span{color:var(--mute);font-size:14px}
 .peek .chev{color:var(--ac);animation:nudge 2.4s ease-in-out infinite}
 .peek small{color:var(--mute);font-size:12.5px;text-align:center}
-@media(max-width:639px){.peek{padding:5px 20px calc(8px + env(safe-area-inset-bottom));gap:2px}.peek .pg{margin-bottom:2px}.peek small{display:none}}
-.carq{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(max(6px,env(safe-area-inset-bottom)) + 4px);z-index:5;width:48px;height:48px;border-radius:50%;color:var(--mute);background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:transform .15s,color .2s}
+@media(max-width:639px){.peek{padding:5px 6px calc(8px + env(safe-area-inset-bottom));gap:2px}.peek .pg{margin-bottom:2px}.peek small{display:none}}
+.carq{flex:none;width:42px;height:42px;margin:0 max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) 0;border-radius:50%;color:var(--mute);background:rgba(255,255,255,.07);transition:transform .15s,color .2s}
 .carq:active{transform:scale(.88);color:var(--ink)}
 @keyframes nudge{0%,60%,100%{transform:none}72%{transform:translateY(-5px)}84%{transform:translateY(0)}92%{transform:translateY(-2px)}}
 #app{touch-action:none}.flow{touch-action:pan-x}
@@ -200,9 +202,11 @@ musichiIntro(false);
       <button class="sk" id="bNext" aria-label="Suivant"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M15.8 5.5H18v13h-2.2zM4.5 5.6v12.8a.8.8 0 0 0 1.2.7l9.3-6.4a.8.8 0 0 0 0-1.4L5.7 4.9a.8.8 0 0 0-1.2.7z"/></svg></button>
       <button class="sm" id="bRep" aria-pressed="false" aria-label="Répéter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg><small id="rep1"></small></button>
     </div>
-    <button class="peek" id="bLib" aria-label="Ouvrir la bibliothèque"><span class="pg"></span><span class="pk"><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg><b>Bibliothèque</b><span id="pkN"></span></span><small id="pkS">Glisse vers le haut · tes fichiers, tes favoris</small></button>
+    <div class="pkw">
+      <button class="peek" id="bLib" aria-label="Ouvrir la bibliothèque"><span class="pg"></span><span class="pk"><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg><b>Bibliothèque</b><span id="pkN"></span></span><small id="pkS">Glisse vers le haut · tes fichiers, tes favoris</small></button>
+      <button class="carq" id="bCarQ" aria-label="Mode voiture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17v2M19 17v2M3 13l2-6a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg></button>
+    </div>
   </section>
-  <button class="carq" id="bCarQ" aria-label="Mode voiture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17v2M19 17v2M3 13l2-6a2 2 0 0 1 2-1.5h10A2 2 0 0 1 19 7l2 6v4H3z"/><circle cx="7.5" cy="13.5" r="1"/><circle cx="16.5" cy="13.5" r="1"/></svg></button>
 </main>
 
 <style>
@@ -223,8 +227,8 @@ musichiIntro(false);
   .acts{grid-column:3;grid-row:1;align-self:end}
   #now>div:nth-of-type(2){grid-column:2/4;grid-row:2}
   .ctl{grid-column:2/4;grid-row:3;justify-content:flex-start;gap:12px}
-  .peek{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,560px);margin:0}
-  .peek:active{transform:translate(-50%,-4px)}
+  .pkw{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,560px);margin:0}
+  .peek:active{transform:translateY(-4px)}
   #now{padding-bottom:calc(env(safe-area-inset-bottom) + 104px)!important}
   .mini{grid-row:1/4!important}
   .pb{width:72px;height:72px}
@@ -241,7 +245,8 @@ musichiIntro(false);
   .tt h1{font-size:clamp(22px,3.2vw,40px)}
   .ctl{justify-content:space-between}
   .pb{width:66px;height:66px}
-  .peek{position:fixed;left:0;right:0;bottom:0;width:auto;transform:none;z-index:4;flex-direction:row;justify-content:center;flex-wrap:wrap;column-gap:18px;padding:8px max(24px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+  .pkw{position:fixed;left:0;right:0;bottom:0;width:auto;transform:none;z-index:4;margin:0}
+  .peek{flex-direction:row;justify-content:center;flex-wrap:wrap;column-gap:18px;padding:8px 6px calc(10px + env(safe-area-inset-bottom))}
   .peek .pg{flex-basis:100%;max-width:40px;margin:0 calc(50% - 20px) 2px}
   .peek:active{transform:translateY(-4px)}
   #stage{padding-bottom:calc(env(safe-area-inset-bottom) + 70px)}
