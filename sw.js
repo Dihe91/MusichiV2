@@ -1,7 +1,7 @@
 // Musichi : garde une copie de l'app sur le téléphone pour qu'elle s'ouvre sans internet.
 // La page est rechargée depuis le réseau quand il y en a (mises à jour), sinon depuis la copie.
-const C = 'musichi-v2-1';
-const SHELL = ['./', './index.html', './manifest.json', './logo.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
+const C = 'musichi-v2-2';
+const SHELL = ['./', './index.html', './manifest.json', './logo.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './intro.mp4',
   'https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js',
   'https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&display=swap'];
 const KEEP = /^(cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)$/;

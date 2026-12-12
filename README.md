@@ -34,3 +34,7 @@ Settings → Pages → Deploy from a branch → `main` / `(root)`. L'app sera su
 
 - `sw.js` garde une copie de l'app sur le téléphone : elle s'ouvre sans internet. Avec du réseau, la page est rechargée normalement, donc les mises à jour arrivent toujours.
 - Réglages › Sauvegarde crée un fichier `.musichi` (léger, ou complet avec l'audio) et sait le restaurer sans doublons.
+
+## Intro de lancement
+
+`intro.mp4` (3 s, 1080×1080) : animation rendue avec Blender (`intro-src/blender_scene.py`, police Unbounded) et bruitage « ta-dum » composé en Python (`intro-src/ta-dum_son.py`). iOS n'autorise le son qu'après un toucher : si le son est refusé, l'app affiche « Touche pour entrer ». Réglages › Lecture › Intro au lancement : avec son, sans son ou désactivée.
